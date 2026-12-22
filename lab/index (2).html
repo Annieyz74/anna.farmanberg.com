@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NVQH8B9J');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pause Generator</title>
+<meta name="description" content="Bob plans a short, screen-free break for you: stretches, movement and fresh air, with a chime for each step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#ECEEF8; --glow1:#DCE2FF; --glow2:#F7DDEB; --surface:#FFFFFF; --ink:#1B1838; --muted:#55557A; --line:#D5D8EC;
+  --accent:#7E2CC0; --accent-ink:#FFFFFF; --accent-soft:#F0E6FA; --done:#0E8A6A;
+  --j1:#1F4FD1; --j2:#0E8A6A; --j3:#D3156E; --j4:#6A2BC2; --j5:#C8102E; --j-ink:#FFFFFF; --face:#1B1838;
+  --display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#13122A; --glow1:#1E2456; --glow2:#33173D; --surface:#1D1C3B; --ink:#EEEFFC; --muted:#A8AACE; --line:#33315A;
+  --accent:#C79BFF; --accent-ink:#13122A; --accent-soft:#2E2148; --done:#2BB58C;
+  --j1:#7C9BFF; --j2:#3CC9A0; --j3:#F2559E; --j4:#B48CFF; --j5:#FF6B7F; --j-ink:#13122A; --face:#13122A; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#13122A; --glow1:#1E2456; --glow2:#33173D; --surface:#1D1C3B; --ink:#EEEFFC; --muted:#A8AACE; --line:#33315A;
+  --accent:#C79BFF; --accent-ink:#13122A; --accent-soft:#2E2148; --done:#2BB58C;
+  --j1:#7C9BFF; --j2:#3CC9A0; --j3:#F2559E; --j4:#B48CFF; --j5:#FF6B7F; --j-ink:#13122A; --face:#13122A; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 8% 0%, var(--glow1), transparent 45%), radial-gradient(circle at 100% 35%, var(--glow2), transparent 40%), var(--bg); background-color:var(--bg); background-attachment:fixed; min-height:100vh; color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.5}
+[hidden]{display:none!important}
+.topnav{display:flex;justify-content:center;gap:10px;padding:14px 16px 0;font-size:15px;font-weight:700}
+.topnav a{color:var(--muted);text-decoration:none;padding:6px 4px}
+.topnav a:hover{color:var(--ink);text-decoration:underline}
+.topnav span{color:var(--muted);padding-top:6px}
+.wrap{max-width:640px; margin:0 auto; padding-block:24px 64px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex; flex-direction:column; gap:32px}
+h1,h2,h3{font-family:var(--display); text-wrap:balance; margin:0}
+h1{font-size:clamp(2.2rem, 7vw, 3.3rem); font-weight:800; letter-spacing:-0.02em; line-height:1}
+h1 span{display:inline-block; background:linear-gradient(100deg, var(--j4), var(--accent)); color:var(--accent-ink); padding:0 .18em; border-radius:.12em; transform:rotate(-2deg)}
+.buddy-row{display:flex; align-items:center; gap:14px; margin-top:20px}
+.buddy{width:104px; flex:none; cursor:pointer; border:0; background:none; padding:0; border-radius:16px; display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--muted)}
+.buddy svg{width:100%; aspect-ratio:1; overflow:visible; display:block}
+.bob-name{font-family:var(--display); font-weight:800; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase}
+.b-body{animation:bob 3.2s ease-in-out infinite; transform-box:view-box; transform-origin:60px 100px}
+.b-eye{animation:blink 5s infinite; transform-box:fill-box; transform-origin:center}
+.b-arm{transform-box:view-box; transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.b-arm.l{transform-origin:30px 72px} .b-arm.r{transform-origin:90px 72px}
+.buddy.stretch .b-arm.l{transform:rotate(113deg)} .buddy.stretch .b-arm.r{transform:rotate(-113deg)}
+.buddy.stretch .b-body{animation:reach 1.6s ease-in-out infinite}
+.buddy.cheer .b-body{animation:hop .6s ease-in-out infinite}
+.buddy.cheer .b-arm.l{transform:rotate(113deg)} .buddy.cheer .b-arm.r{transform:rotate(-113deg)}
+.buddy.wiggle .b-body{animation:wiggle .5s ease-in-out}
+.buddy:not(.stretch):not(.cheer):not(.paused):not(.calling) .b-arm.r{animation:wave 7s ease-in-out infinite}
+.buddy.calling .b-body{animation:hop .7s ease-in-out infinite}
+.buddy.calling .b-arm.r{animation:wavefast 1s ease-in-out infinite}
+@keyframes wave{0%,62%,100%{transform:rotate(0)} 67%{transform:rotate(-125deg)} 71%{transform:rotate(-100deg)} 75%{transform:rotate(-128deg)} 79%{transform:rotate(-100deg)} 83%{transform:rotate(-125deg)} 90%{transform:rotate(0)}}
+@keyframes wavefast{0%,100%{transform:rotate(-125deg)} 50%{transform:rotate(-95deg)}}
+.buddy.paused .b-eye{animation:none; transform:scaleY(.2)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes reach{0%,100%{transform:scaleY(1)}50%{transform:scale(.96,1.08)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bubble{position:relative; min-width:0; background:var(--surface); border:1.5px solid var(--line); border-radius:18px; padding:12px 16px;
+  font-family:var(--display); font-weight:700; font-size:1.25rem; line-height:1.25; color:var(--accent)}
+.bubble::before{content:""; position:absolute; left:-9px; top:50%; width:14px; height:14px; background:var(--surface);
+  border-left:1.5px solid var(--line); border-bottom:1.5px solid var(--line); transform:translateY(-50%) rotate(45deg)}
+.hint{display:block; font-family:var(--body); font-weight:400; font-size:.85rem; color:var(--muted); margin-top:4px}
+.remind{margin-top:18px; padding:14px 16px; border:1.5px dashed var(--line); border-radius:16px; display:flex; flex-direction:column; gap:8px}
+.remind .label{margin:0}
+.remind-on{display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-weight:700; color:var(--accent)}
+.lede{margin:16px 0 0; color:var(--muted); max-width:34em}
+.label{font-family:var(--display); font-weight:700; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 10px}
+
+.controls{display:flex; flex-direction:column; gap:22px}
+.chips{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.chip, .seg button{font:inherit; font-size:1rem; border:1.5px solid var(--line); background:var(--surface); color:var(--ink);
+  border-radius:999px; padding:8px 16px; cursor:pointer; font-variant-numeric:tabular-nums; transition:border-color .15s, background .15s}
+.chip:hover, .seg button:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"], .seg button[aria-pressed="true"]{background:var(--j1); color:var(--j-ink); border-color:var(--j1)}
+.custom{display:flex; align-items:center; gap:6px; border:1.5px solid var(--line); border-radius:999px; padding:4px 6px 4px 14px; background:var(--surface)}
+.custom.on{border-color:var(--ink)}
+.custom input{width:4.2em; font:inherit; font-size:1rem; border:0; background:transparent; color:var(--ink); font-variant-numeric:tabular-nums}
+.custom input:focus{outline:none}
+.custom span{color:var(--muted); font-size:.9rem; padding-right:8px}
+.seg{display:inline-flex; gap:8px; flex-wrap:wrap}
+button:focus-visible, input:focus-visible, a:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.custom:focus-within{outline:3px solid var(--accent); outline-offset:2px}
+
+.go{font-family:var(--display); font-weight:700; font-size:1.15rem; border:0; border-radius:14px; padding:16px 22px;
+  background:var(--accent); color:var(--accent-ink); cursor:pointer; align-self:flex-start; box-shadow:0 3px 0 color-mix(in srgb, var(--accent) 55%, var(--ink))}
+.go:active{transform:translateY(2px); box-shadow:0 1px 0 color-mix(in srgb, var(--accent) 55%, var(--ink))}
+
+.plan{background:var(--surface); border:1.5px solid var(--line); border-radius:20px; padding:24px; display:flex; flex-direction:column; gap:18px}
+.plan-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap}
+.plan-head h2{font-size:1.5rem; font-weight:700}
+.plan-head .meta{color:var(--muted); font-size:.95rem}
+ol.steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0; counter-reset:s}
+.step{display:grid; grid-template-columns:2.2rem 1fr auto; gap:4px 14px; padding:14px 0; border-top:1px solid var(--line); counter-increment:s}
+.step:first-child{border-top:0; padding-top:4px}
+.step::before{content:counter(s); font-family:var(--display); font-weight:800; font-size:1.05rem; width:2.2rem; height:2.2rem; border-radius:50%;
+  display:grid; place-items:center; background:var(--j1); color:var(--j-ink); grid-row:span 2}
+.step:nth-child(5n+2)::before{background:var(--j2)}
+.step:nth-child(5n+3)::before{background:var(--j3)}
+.step:nth-child(5n+4)::before{background:var(--j4)}
+.step:nth-child(5n+5)::before{background:var(--j5)}
+.step.active::before{box-shadow:0 0 0 3px var(--surface), 0 0 0 5px var(--accent)}
+.step.done::before{background:var(--done); color:var(--surface); content:"✓"}
+.step.done .name, .step.done .how{opacity:.55}
+.step > div{min-width:0}
+.name{font-family:var(--display); font-weight:700; font-size:1.12rem}
+.kind{font-size:.72rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-left:8px; font-family:var(--body); font-weight:700}
+.how{grid-column:2 / 4; color:var(--muted); margin:0}
+.right{display:flex; align-items:center; gap:10px}
+.mins{font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap}
+.swap{font:inherit; font-size:.85rem; color:var(--muted); background:none; border:1px solid var(--line); border-radius:999px; padding:3px 10px; cursor:pointer}
+.swap:hover{color:var(--ink); border-color:var(--ink)}
+.after{margin:0; padding:14px 16px; background:var(--accent-soft); border-radius:12px; font-size:.95rem}
+.after strong{font-family:var(--display)}
+
+.timer{display:flex; flex-direction:column; gap:14px; border-top:1.5px dashed var(--line); padding-top:20px}
+.now{display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap}
+.now .label{margin:0 0 4px}
+.now-name{font-family:var(--display); font-weight:700; font-size:1.3rem; min-width:0}
+.clock{font-family:var(--display); font-weight:800; font-size:clamp(2.6rem, 11vw, 3.6rem); line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-0.02em}
+.bar{height:8px; background:var(--bg); border-radius:99px; overflow:hidden}
+.bar i{display:block; height:100%; width:0; background:linear-gradient(90deg, var(--j1), var(--j4), var(--j3)); transition:width .25s linear}
+.btns{display:flex; flex-wrap:wrap; gap:8px}
+.btn{font:inherit; font-weight:700; border-radius:12px; padding:10px 18px; cursor:pointer; border:1.5px solid var(--ink); background:var(--ink); color:var(--bg)}
+.btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.note{font-size:.88rem; color:var(--muted); margin:0}
+.toast{font-size:.9rem; color:var(--muted); min-height:1.3em; margin:0}
+footer{font-size:.85rem; color:var(--muted); display:flex; flex-direction:column; gap:14px}
+.credit{margin:0; padding-top:14px; border-top:1px solid var(--line); font-size:.9rem}
+.credit strong{font-family:var(--display); color:var(--accent)}
+@media (max-width:420px){ .plan{padding:18px} .step{grid-template-columns:2rem 1fr} .right{grid-column:2; } .how{grid-column:2} }
+@media (max-width:420px){ .buddy{width:84px} .bubble{font-size:1.1rem} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important; animation:none!important} h1 span{transform:none} }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVQH8B9J" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav class="topnav" aria-label="Site"><a href="/lab/">← Anna's Lab</a><span aria-hidden="true">·</span><a href="/">Home</a></nav>
+<div class="wrap">
+  <header>
+    <h1>The Pause <span>Generator</span></h1>
+    <div class="buddy-row">
+      <button class="buddy" id="buddy" aria-label="Bob, your break buddy. Tap for a tip.">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="bgrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" style="stop-color:var(--j4)"/><stop offset="1" style="stop-color:var(--j3)"/>
+            </linearGradient>
+          </defs>
+          <g class="b-body">
+            <path class="b-arm l" d="M30 72 L16 88" fill="none" style="stroke:var(--j4)" stroke-width="7" stroke-linecap="round"/>
+            <path class="b-arm r" d="M90 72 L104 88" fill="none" style="stroke:var(--j3)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M60 26 C82 24 96 44 95 66 C94 88 80 99 60 99 C38 99 25 88 25 68 C25 46 40 27 60 26 Z" fill="url(#bgrad)"/>
+            <path d="M44 38 C50 33 56 32 60 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+            <ellipse cx="48" cy="100" rx="9" ry="4.5" style="fill:var(--j4)"/>
+            <ellipse cx="72" cy="100" rx="9" ry="4.5" style="fill:var(--j3)"/>
+            <ellipse class="b-eye" cx="48" cy="63" rx="4.2" ry="5.4" style="fill:var(--face)"/>
+            <ellipse class="b-eye" cx="72" cy="63" rx="4.2" ry="5.4" style="fill:var(--face)"/>
+            <circle cx="49.5" cy="61" r="1.4" fill="#fff"/><circle cx="73.5" cy="61" r="1.4" fill="#fff"/>
+            <circle cx="40" cy="74" r="4.5" fill="#fff" opacity=".3"/><circle cx="80" cy="74" r="4.5" fill="#fff" opacity=".3"/>
+            <path d="M54 73 Q60 79 66 73" fill="none" style="stroke:var(--face)" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span class="bob-name">Bob</span>
+      </button>
+      <p class="bubble" id="bubble" aria-live="polite"><span id="say">It's time for a short break.</span><span class="hint" id="hint">Psst, click me for a tip</span></p>
+    </div>
+    <div class="remind" id="remind">
+      <p class="label" id="lbl-remind">Back to work? Bob can remind you</p>
+      <div class="chips" id="remindChips" role="group" aria-labelledby="lbl-remind">
+        <button class="chip" data-r="30">In 30 min</button>
+        <button class="chip" data-r="45">In 45 min</button>
+        <button class="chip" data-r="60">In 1 hour</button>
+        <button class="chip" data-r="90">In 1.5 hours</button>
+      </div>
+      <div class="remind-on" id="remindOn" hidden>
+        <span id="remindText"></span>
+        <button class="swap" id="remindCancel">Cancel</button>
+      </div>
+      <p class="note">Keep this page open in a tab. Bob chimes when it's time.</p>
+    </div>
+    <p class="lede">Tell Bob how long you've got. Get a short plan that gets you up, away from the screen and moving a little. A chime tells you when to switch, so you don't have to watch the screen.</p>
+  </header>
+
+  <section class="controls" aria-label="Your break">
+    <div>
+      <p class="label" id="lbl-time">How long is your break?</p>
+      <div class="chips" role="group" aria-labelledby="lbl-time" id="chips">
+        <button class="chip" data-m="2">2 min</button>
+        <button class="chip" data-m="5">5 min</button>
+        <button class="chip" data-m="10">10 min</button>
+        <button class="chip" data-m="15">15 min</button>
+        <button class="chip" data-m="20">20 min</button>
+        <button class="chip" data-m="30">30 min</button>
+        <label class="custom" id="customWrap">
+          <input id="custom" type="number" inputmode="numeric" min="2" max="120" placeholder="Other" aria-label="Your own number of minutes, 2 to 120">
+          <span>min</span>
+        </label>
+      </div>
+    </div>
+    <div>
+      <p class="label" id="lbl-place">Where are you?</p>
+      <div class="seg" role="group" aria-labelledby="lbl-place">
+        <button data-p="home">Working from home</button>
+        <button data-p="office">At the office</button>
+        <button data-p="remote">Remote work</button>
+      </div>
+    </div>
+    <button class="go" id="go">Plan my break</button>
+  </section>
+
+  <section class="plan" id="plan" aria-live="polite">
+    <div class="plan-head">
+      <h2 id="planTitle">Your break</h2>
+      <span class="meta" id="planMeta"></span>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <p class="after"><strong>Back at your desk:</strong> switch position from before. Sat down all morning? Stand for a while. Been standing? Sit, or shift your weight.</p>
+
+    <div class="timer">
+      <div class="now">
+        <div style="min-width:0">
+          <p class="label" id="nowLabel">Ready when you are</p>
+          <div class="now-name" id="nowName">Press start, then step away</div>
+        </div>
+        <div class="clock" id="clock">0:00</div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      <div class="btns">
+        <button class="btn" id="startBtn">Start break</button>
+        <button class="btn ghost" id="skipBtn" hidden>Next step</button>
+        <button class="btn ghost" id="resetBtn" hidden>Reset</button>
+        <button class="btn ghost" id="shuffleBtn">Shuffle plan</button>
+      </div>
+      <p class="toast" id="toast"></p>
+      <p class="note">Turn your sound on. You'll hear one chime for each new step and three at the end.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p style="margin:0">Listen to your body. Skip anything that doesn't feel right, and swap it for something else.</p>
+    <p style="margin:0">Need focus time between breaks? Bob's friend Pom can help: <a href="/lab/focus/" style="color:var(--accent);font-weight:700">FocusTomato →</a></p>
+    <p style="margin:0"><a href="/lab/" style="color:var(--accent);font-weight:700">Explore more in Anna's Lab →</a></p>
+    <p class="credit">Built together by <strong>Anna Farman Berg</strong> &amp; <strong>Claude</strong> · 2026</p>
+  </footer>
+</div>
+
+<script>
+const ACTIVITIES = [
+  {name:"Reach for the ceiling", how:"Stand up. Stretch both arms high, then lean slowly to the left and the right. Five slow breaths each side.", kind:"Stretch", m:1, p:"both"},
+  {name:"Shake it out", how:"Shake your hands, arms and legs loose for half a minute. Then roll your shoulders back ten times.", kind:"Loosen", m:1, p:"both"},
+  {name:"Look far away", how:"Go to a window. Find the farthest point you can see and rest your eyes on it. Blink slowly.", kind:"Eyes", m:1, p:"both"},
+  {name:"Ankle and wrist circles", how:"Standing, draw ten slow circles with each ankle, then each wrist. Both directions.", kind:"Loosen", m:1, p:"both"},
+  {name:"Neck and shoulder release", how:"Tilt your ear towards your shoulder and hold for five breaths. Switch sides. Finish with slow shoulder rolls.", kind:"Stretch", m:2, p:"both"},
+  {name:"Calf raises", how:"Rise up on your toes and lower slowly. Three rounds of 15. Hold on to a wall or chair if you like.", kind:"Strength", m:2, p:"both"},
+  {name:"Sit to stand", how:"Stand up from your chair and sit back down, without using your hands. Ten times, slow and controlled.", kind:"Strength", m:2, p:"both"},
+  {name:"Doorway chest opener", how:"Put your forearms on a door frame and step gently forward. It opens up the chest after a morning hunched over a keyboard.", kind:"Stretch", m:2, p:"both"},
+  {name:"Forward fold", how:"Stand with soft knees and fold forward. Let your head and arms hang heavy. Roll up slowly, one vertebra at a time.", kind:"Stretch", m:2, p:"both"},
+  {name:"Standing twist", how:"Feet hip-width apart. Turn your upper body slowly left and right, letting your arms swing loosely.", kind:"Loosen", m:2, p:"both"},
+  {name:"One-leg balance", how:"Stand on one leg for 30 seconds, then switch. Too easy? Try it with your eyes closed.", kind:"Balance", m:2, p:"both"},
+  {name:"Wall push-ups", how:"Hands on the wall at shoulder height. Lower your chest towards the wall and push back. Two rounds of ten.", kind:"Strength", m:2, p:"both"},
+  {name:"Glass of water", how:"Walk to the kitchen, fill a glass and drink it standing up. No phone.", kind:"Refuel", m:2, p:"both"},
+  {name:"Breathe by the window", how:"Stand by a window. Breathe in for four, hold for four, out for four, hold for four. Repeat.", kind:"Breathe", m:3, p:"both", flex:true},
+  {name:"Hip flexor stretch", how:"Step into a gentle lunge, back knee down on something soft. Hold each side for a minute. Great after long sitting.", kind:"Stretch", m:3, p:"home"},
+  {name:"Water the plants", how:"Walk around and give your plants a drink. Pick off any dry leaves while you're there.", kind:"Home", m:3, p:"home"},
+  {name:"Wall sit", how:"Back against the wall, slide down as if sitting on an invisible chair. Hold 30 seconds, rest, repeat three times.", kind:"Strength", m:3, p:"home"},
+  {name:"One song, full volume", how:"Put on a song you love and move to it. Dance, sway, march in place. Nobody is watching.", kind:"Move", m:4, p:"home"},
+  {name:"Take the stairs", how:"Find a staircase and walk up and down three times, at a pace where you can still talk.", kind:"Move", m:5, p:"both"},
+  {name:"Tea or coffee, slowly", how:"Make a cup the slow way and wait for it standing up. Watch the kettle, not your phone.", kind:"Refuel", m:5, p:"both", flex:true},
+  {name:"Fresh air", how:"Step out on the balcony, the porch or just open a window wide. Feel the weather on your face. Ten deep breaths.", kind:"Outside", m:5, p:"home remote", flex:true},
+  {name:"Step outside the building", how:"Go out the front door. Look up at the sky, take ten deep breaths, notice the temperature.", kind:"Outside", m:5, p:"office", flex:true},
+  {name:"Walk over to a colleague", how:"Instead of sending a message, walk over and ask in person. Or just stop by to say hi.", kind:"Social", m:5, p:"office"},
+  {name:"Tidy one surface", how:"Clear one surface only. The kitchen counter, a shelf or the hallway. Done is better than perfect.", kind:"Home", m:5, p:"home"},
+  {name:"Legs up the wall", how:"Lie on the floor with your legs resting up against a wall. Close your eyes and let your back relax.", kind:"Rest", m:8, p:"home", flex:true},
+  {name:"Small chore on your feet", how:"Unload the dishwasher or hang the laundry. Movement that also gets something done.", kind:"Home", m:10, p:"home"},
+  {name:"Walk around the block", how:"Shoes on, out the door. One loop around the block. Keep the phone in your pocket.", kind:"Outside", m:10, p:"home remote", flex:true},
+  {name:"Lap of the building", how:"Walk a lap around the office building, or a full loop of every floor if the weather is bad.", kind:"Move", m:10, p:"office", flex:true},
+  {name:"Proper walk", how:"Go for a real walk. Pick a direction you rarely take and turn back halfway through your time.", kind:"Outside", m:15, p:"home remote", flex:true},
+  {name:"Stand up and look up", how:"Stand up by your desk and lift your gaze above the screens. Look across the room or out a window. Three slow breaths.", kind:"Eyes", m:1, p:"office remote"},
+  {name:"Quiet shoulder rolls", how:"Standing by your desk, roll your shoulders slowly backwards five times, then forwards five times. Nobody will notice.", kind:"Loosen", m:1, p:"office remote"},
+  {name:"Shoulder blade squeeze", how:"Stand tall. Squeeze your shoulder blades together, hold for five seconds, let go. Ten times.", kind:"Stretch", m:1, p:"office remote"},
+  {name:"Chin tucks", how:"Gently pull your chin straight back, as if making a double chin. Hold for three seconds. Ten times. It undoes the screen lean.", kind:"Stretch", m:1, p:"office remote"},
+  {name:"Heel-to-toe rocks", how:"Stand behind your chair with a light grip. Rock slowly from your heels up onto your toes and back, 20 times.", kind:"Balance", m:1, p:"office remote"},
+  {name:"Hand and wrist stretch", how:"Arms straight out in front. Gently bend your fingers back, then down, ten seconds each way. Good for mouse hands.", kind:"Stretch", m:1, p:"office remote"},
+  {name:"The long way round", how:"Walk to the restroom or coffee machine on another floor, or take the longest route there.", kind:"Move", m:3, p:"office", flex:true},
+  {name:"Stand while you wait", how:"Waiting for a flight, a train or your coffee? Stand instead of sitting. Weight on both feet, shoulders down, gaze up.", kind:"Posture", m:2, p:"remote"},
+  {name:"Seat stretch on the go", how:"Stuck in a seat on a train or plane? Sit tall, hands on your knees. Arch your back, then round it. Ten slow times.", kind:"Stretch", m:1, p:"remote"},
+  {name:"Ankle pumps", how:"Lift your toes, then your heels, 20 times. Works under any table or airplane seat and keeps the blood moving.", kind:"Loosen", m:1, p:"remote"},
+  {name:"Walk the platform", how:"At a station? Walk to the far end of the platform and back while you wait.", kind:"Move", m:5, p:"remote", flex:true},
+  {name:"Terminal walk", how:"At the airport? Walk the length of the terminal and back instead of sitting by the gate. Skip the moving walkways.", kind:"Move", m:10, p:"remote", flex:true},
+  {name:"Refill at the counter", how:"Walk to the counter or kitchen, get something to drink and wait for it standing up.", kind:"Refuel", m:3, p:"remote"},
+  {name:"Find a bench", how:"Step outside and find a bench, a step or a railing. Stay a few minutes and watch what's going on around you.", kind:"Outside", m:5, p:"remote", flex:true},
+  {name:"Explore the area", how:"Working from a café, a coworking space or somewhere new? Walk to a street or corner you haven't seen yet, then head back.", kind:"Outside", m:10, p:"remote", flex:true},
+  {name:"Walk to a café and back", how:"Walk to a nearby café, park or shop and back. Take the long way if you have time.", kind:"Outside", m:15, p:"office", flex:true},
+];
+const SLOW_LAP = {name:"Slow lap", how:"Walk slowly around the space you're in. No destination, no screen. Just move.", kind:"Move", m:1, p:"both", flex:true};
+
+const store = {
+  get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
+  set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
+};
+function track(name, extra){ try{ (window.dataLayer = window.dataLayer || []).push(Object.assign({event:name}, extra || {})) }catch(e){} }
+
+let minutes = Number(store.get("pg-min")) || 10;
+const PLACES = {home:"Working from home", office:"At the office", remote:"Remote work"};
+let place = PLACES[store.get("pg-place")] ? store.get("pg-place") : "home";
+let plan = [];
+
+const $ = id => document.getElementById(id);
+const pool = () => ACTIVITIES.filter(a => a.p === "both" || a.p.split(" ").includes(place));
+const shuffle = arr => { const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a };
+const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0") };
+
+function buildPlan(T){
+  const maxSteps = T <= 3 ? 2 : T <= 8 ? 3 : T <= 20 ? 4 : 5;
+  let remaining = T, steps = [], used = new Set(), lastKind = null;
+  while(remaining >= 1 && steps.length < maxSteps){
+    const slotsLeft = maxSteps - steps.length;
+    let cands = pool().filter(a => a.m <= remaining && !used.has(a.name));
+    if(!cands.length) break;
+    const target = remaining / slotsLeft;
+    const weights = cands.map(a => {
+      let w = 1 / (1 + Math.abs(a.m - target));
+      if(a.kind === lastKind) w *= 0.3;
+      return w;
+    });
+    let r = Math.random() * weights.reduce((x,y)=>x+y,0), pick = cands[0];
+    for(let i=0;i<cands.length;i++){ r -= weights[i]; if(r <= 0){ pick = cands[i]; break } }
+    steps.push({...pick, mins: pick.m});
+    used.add(pick.name); remaining -= pick.m; lastKind = pick.kind;
+  }
+  if(!steps.some(s => ["Stretch","Strength","Move","Loosen","Balance"].includes(s.kind)) && steps.length){
+    const mover = shuffle(pool().filter(a => a.m === 1 && !used.has(a.name)))[0];
+    if(mover){ steps.unshift({...mover, mins:1}); remaining -= 1;
+      if(remaining < 0){ const big = steps.slice(1).sort((a,b)=>b.mins-a.mins)[0]; big.mins += remaining; remaining = 0 } }
+  }
+  if(remaining > 0){
+    const flex = steps.filter(s => s.flex).sort((a,b)=>b.mins-a.mins)[0];
+    if(flex) flex.mins += remaining;
+    else steps.push({...SLOW_LAP, mins: remaining});
+  }
+  return steps.filter(s => s.mins > 0);
+}
+
+function renderControls(){
+  let matched = false;
+  document.querySelectorAll("#chips .chip").forEach(b => {
+    const on = Number(b.dataset.m) === minutes; if(on) matched = true;
+    b.setAttribute("aria-pressed", on);
+  });
+  $("customWrap").classList.toggle("on", !matched);
+  if(!matched) $("custom").value = minutes;
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === place));
+}
+
+function renderPlan(){
+  const total = plan.reduce((x,s)=>x+s.mins,0);
+  $("planTitle").textContent = "Your " + total + "-minute break";
+  $("planMeta").textContent = PLACES[place] + " · " + plan.length + (plan.length === 1 ? " step" : " steps");
+  $("steps").innerHTML = plan.map((s,i) => `
+    <li class="step" data-i="${i}">
+      <div><span class="name">${s.name}</span><span class="kind">${s.kind}</span></div>
+      <div class="right"><span class="mins">${s.mins} min</span><button class="swap" data-swap="${i}" aria-label="Swap ${s.name} for something else">Swap</button></div>
+      <p class="how">${s.how}</p>
+    </li>`).join("");
+  resetTimer();
+}
+
+function generate(){
+  plan = buildPlan(minutes);
+  store.set("pg-min", minutes); store.set("pg-place", place);
+  renderPlan();
+}
+
+function swapStep(i){
+  const cur = plan[i], inPlan = new Set(plan.map(s=>s.name));
+  const cands = pool().filter(a => !inPlan.has(a.name) && (a.m === cur.mins || (a.flex && a.m <= cur.mins) || (a.m <= cur.mins && a.m >= cur.mins - 1)));
+  if(!cands.length){ toast("Nothing else fits that slot. Try Shuffle plan instead."); return }
+  const pick = shuffle(cands)[0];
+  plan[i] = {...pick, mins: cur.mins};
+  renderPlan();
+}
+
+let toastT;
+function toast(msg){ $("toast").textContent = msg; clearTimeout(toastT); toastT = setTimeout(()=>{$("toast").textContent=""}, 3500) }
+
+/* ---------- Sound ---------- */
+let ctx;
+function chime(count){
+  if(!ctx) return;
+  const notes = [659.25, 880, 987.77];
+  for(let n=0;n<count;n++){
+    const t = ctx.currentTime + n*0.45;
+    [1, 2].forEach((mult, k) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = notes[n % notes.length] * mult;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(k ? 0.06 : 0.28, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1.7);
+    });
+  }
+}
+
+/* ---------- Buddy ---------- */
+const CHEERS = ["Up you get! Next: ", "Nice. Now: ", "Keep going! Next up: ", "You're doing great. Now: "];
+const TIPS = ["Psst. Your shoulders called. They want a roll.", "Screens can wait. Eyes up!", "Water break? I'd join you if I could.", "Stand up. Even blobs need a stretch.", "A little movement goes a long way.", "Hi, I'm Bob. I bob. You stretch. Deal?"];
+function buddy(mode, text){
+  const b = $("buddy");
+  b.classList.remove("stretch","cheer","paused","calling");
+  if(mode) b.classList.add(mode);
+  if(text) $("say").textContent = text;
+}
+const INTRO = "It's time for a short break.";
+let tipT;
+$("buddy").addEventListener("click", () => {
+  const b = $("buddy");
+  if(run.state === "idle"){
+    $("say").textContent = TIPS[Math.floor(Math.random()*TIPS.length)];
+    $("hint").textContent = "Click me again for another tip";
+    clearTimeout(tipT);
+    tipT = setTimeout(() => { if(run.state === "idle"){ $("say").textContent = INTRO; $("hint").textContent = "Psst, click me for a tip" } }, 6000);
+  }
+  b.classList.remove("wiggle"); void b.offsetWidth; b.classList.add("wiggle");
+  setTimeout(() => b.classList.remove("wiggle"), 520);
+});
+let lastIdx = -1;
+
+/* ---------- Timer ---------- */
+let run = {state:"idle", idx:0, endAt:0, left:0}, tickT, wake;
+
+function resetTimer(){
+  clearInterval(tickT); releaseWake();
+  run = {state:"idle", idx:0, endAt:0, left:0};
+  $("startBtn").textContent = "Start break";
+  $("skipBtn").hidden = true; $("resetBtn").hidden = true;
+  $("nowLabel").textContent = "Ready when you are";
+  $("nowName").textContent = "Press start, then step away";
+  $("clock").textContent = fmt(plan.reduce((x,s)=>x+s.mins,0)*60);
+  $("bar").style.width = "0%";
+  markSteps(-1);
+  lastIdx = -1;
+  clearTimeout(tipT); $("hint").hidden = false; $("hint").textContent = "Psst, click me for a tip";
+  buddy(null, INTRO);
+}
+
+function markSteps(active){
+  document.querySelectorAll(".step").forEach((el,i) => {
+    el.classList.toggle("active", i === active);
+    el.classList.toggle("done", active >= 0 && i < active || active === Infinity);
+  });
+}
+
+function ensureAudio(){
+  if(!ctx){ try{ ctx = new (window.AudioContext || window.webkitAudioContext)() }catch(e){} }
+  if(ctx && ctx.state === "suspended") ctx.resume();
+}
+
+/* ---------- Reminder ---------- */
+const BASE_TITLE = document.title;
+let remindAt = Number(store.get("pg-remind")) || 0, flashT;
+function setRemind(min){
+  ensureAudio();
+  remindAt = Date.now() + min*60000; store.set("pg-remind", remindAt);
+  if(run.state === "idle" || run.state === "finished") buddy(null, "Got it! I'll ping you in " + (min >= 60 ? (min/60) + (min === 60 ? " hour." : " hours.") : min + " minutes."));
+  renderRemind();
+}
+function renderRemind(){
+  const on = remindAt > Date.now();
+  $("remindOn").hidden = !on; $("remindChips").hidden = on;
+  if(on){
+    const at = new Date(remindAt).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+    $("remindText").textContent = "Bob will remind you at " + at + " (in " + Math.ceil((remindAt - Date.now())/60000) + " min)";
+  }
+}
+function checkRemind(){
+  if(!remindAt) return;
+  if(Date.now() >= remindAt){
+    remindAt = 0; store.set("pg-remind", "");
+    ensureAudio(); chime(3); setTimeout(() => chime(3), 5000);
+    $("hint").hidden = true;
+    buddy("calling", "Hey! Over here! Time for a break. Pick your minutes below.");
+    flashTitle(); renderRemind();
+    window.scrollTo({top:0, behavior:"smooth"});
+  } else renderRemind();
+}
+function flashTitle(){
+  let n = 0; clearInterval(flashT);
+  flashT = setInterval(() => { document.title = n++ % 2 ? BASE_TITLE : "Break time! · Bob"; if(n > 120) stopFlash() }, 1000);
+}
+function stopFlash(){ clearInterval(flashT); document.title = BASE_TITLE }
+document.addEventListener("pointerdown", stopFlash);
+setInterval(checkRemind, 1000);
+
+function startOrPause(){
+  ensureAudio();
+  if(run.state === "idle"){
+    run = {state:"running", idx:0, endAt: Date.now() + plan[0].mins*60000};
+    chime(1); requestWake(); track("bob_break_start", {break_minutes: minutes, break_place: place});
+  } else if(run.state === "running"){
+    run.left = run.endAt - Date.now(); run.state = "paused"; releaseWake();
+  } else if(run.state === "paused"){
+    run.endAt = Date.now() + run.left; run.state = "running"; requestWake();
+  } else if(run.state === "finished"){ resetTimer(); return startOrPause() }
+  clearInterval(tickT); tickT = setInterval(tick, 250); tick();
+}
+
+function nextStep(){
+  run.idx++;
+  if(run.idx >= plan.length){ finish(); return }
+  chime(1);
+  run.endAt = Date.now() + plan[run.idx].mins*60000;
+  if(run.state === "paused"){ run.left = plan[run.idx].mins*60000 }
+  tick();
+}
+
+function finish(){
+  clearInterval(tickT); releaseWake(); chime(3);
+  run.state = "finished";
+  markSteps(Infinity);
+  $("nowLabel").textContent = "Break done";
+  $("nowName").textContent = "Welcome back. Switch position before you start again.";
+  $("clock").textContent = "0:00"; $("bar").style.width = "100%";
+  $("startBtn").textContent = "Start again"; $("skipBtn").hidden = true;
+  $("hint").hidden = true;
+  buddy("cheer", "You did it! Welcome back.");
+  track("bob_break_done");
+}
+
+function tick(){
+  if(run.state === "running" && Date.now() >= run.endAt){ nextStep(); if(run.state === "finished") return }
+  const s = plan[run.idx];
+  const leftMs = run.state === "paused" ? run.left : run.endAt - Date.now();
+  const total = plan.reduce((x,p)=>x+p.mins,0)*60000;
+  const later = plan.slice(run.idx+1).reduce((x,p)=>x+p.mins,0)*60000;
+  $("nowLabel").textContent = (run.state === "paused" ? "Paused · " : "") + "Step " + (run.idx+1) + " of " + plan.length + " · " + fmt((leftMs+later)/1000) + " left in total";
+  $("nowName").textContent = s.name;
+  $("clock").textContent = fmt(leftMs/1000);
+  $("bar").style.width = (100 * (1 - (leftMs+later)/total)).toFixed(2) + "%";
+  $("startBtn").textContent = run.state === "paused" ? "Resume" : "Pause";
+  $("skipBtn").hidden = false; $("resetBtn").hidden = false;
+  markSteps(run.idx);
+  if(run.state === "paused"){ buddy("paused", "Taking a breather? I'll wait."); lastIdx = -2 }
+  else if(run.idx !== lastIdx){
+    lastIdx = run.idx; $("hint").hidden = true;
+    buddy("stretch", run.idx === 0 ? "Let's go! First: " + s.name + "." : CHEERS[Math.floor(Math.random()*CHEERS.length)] + s.name + ".");
+  }
+}
+
+async function requestWake(){ try{ wake = await navigator.wakeLock?.request("screen") }catch(e){} }
+function releaseWake(){ try{ wake?.release() }catch(e){} wake = null }
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && run.state === "running") requestWake() });
+
+/* ---------- Events ---------- */
+document.querySelectorAll("#chips .chip").forEach(b => b.addEventListener("click", () => { minutes = Number(b.dataset.m); $("custom").value = ""; renderControls(); generate() }));
+$("custom").addEventListener("change", e => {
+  let v = Math.round(Number(e.target.value));
+  if(!v){ return }
+  if(v < 2){ v = 2; toast("The shortest break is 2 minutes.") }
+  if(v > 120){ v = 120; toast("120 minutes is the maximum. That's a long break, enjoy it!") }
+  minutes = v; renderControls(); generate();
+});
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { place = b.dataset.p; renderControls(); generate() }));
+$("go").addEventListener("click", generate);
+document.querySelectorAll("#remindChips .chip").forEach(b => b.addEventListener("click", () => setRemind(Number(b.dataset.r))));
+$("remindCancel").addEventListener("click", () => { remindAt = 0; store.set("pg-remind", ""); buddy(null, "No worries. I'm here when you need me."); renderRemind() });
+$("shuffleBtn").addEventListener("click", generate);
+$("startBtn").addEventListener("click", startOrPause);
+$("skipBtn").addEventListener("click", nextStep);
+$("resetBtn").addEventListener("click", resetTimer);
+$("steps").addEventListener("click", e => { const b = e.target.closest("[data-swap]"); if(b) swapStep(Number(b.dataset.swap)) });
+
+renderControls();
+generate();
+checkRemind(); renderRemind();
+</script>
+</body>
+</html>

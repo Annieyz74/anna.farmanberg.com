@@ -10,86 +10,432 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-NVQH8B9J');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anna's Lab</title>
-<meta name="description" content="Small things Anna Farman Berg builds to explore ideas. Lead by curiosity, in practice.">
-<meta property="og:title" content="Anna's Lab">
-<meta property="og:description" content="Small things I build to explore ideas. Lead by curiosity, in practice.">
+<title>FocusTomato</title>
+<meta name="claude:search" content="A playful Pomodoro focus timer with Pom, a big happy tomato mascot that changes expression while you focus, rest and finish a session. Focus, short and long break modes with custom times, a test sound button, a task list with priorities and estimates, and a harvest view with daily tomatoes, streak and focus time. During breaks, Bob from The Pause Generator suggests short movement ideas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f2a4a;--bg2:#163a63;--ink:#f4f8fc;--soft:#b9cde3;--gold:#e9c464;--card:#fffdf7;--cardink:#13233a}
+:root{color-scheme:light dark;--bg:light-dark(#fff3ee,#2a1614);--bg2:light-dark(#ffe3da,#3a1d1a);--card:light-dark(#ffffff,#3d2421);--ink:light-dark(#3b1d17,#fbeae5);--soft:light-dark(#9a6f66,#d2aaa2);--red:#e8412f;--red2:#c9301f;--green:#3f9b4f;--line:light-dark(#f6dcd4,#5a3530);--chip:light-dark(#fff0ea,#4a2a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;min-height:100vh}
-h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
-a{color:inherit}
-a:focus-visible{outline:3px solid #fff;outline-offset:4px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{margin:0;background:linear-gradient(170deg,var(--bg),var(--bg2)) fixed;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,.big{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.app{max-width:520px;margin:0 auto;padding:18px 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVQH8B9J" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<nav class="topnav" aria-label="Site"><a href="/lab/">← Anna's Lab</a><span aria-hidden="true">·</span><a href="/">Home</a></nav>
+<style>.topnav{display:flex;justify-content:center;gap:10px;padding:12px 16px 0;font-size:15px;font-weight:800}.topnav a{color:var(--soft);text-decoration:none;padding:6px 4px}.topnav a:hover{color:var(--ink);text-decoration:underline}.topnav span{color:var(--soft);padding-top:6px}</style>
+<div class="app">
+
 <style>
-nav{max-width:1000px;margin:0 auto;padding:18px 20px}
-nav a{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px}
-nav a:hover{color:var(--ink)}
-header{max-width:720px;margin:0 auto;padding:28px 20px 10px;text-align:center}
-header h1{font-size:clamp(36px,8vw,56px)}
-.gold{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--gold);font-size:clamp(19px,4vw,23px);margin:10px 0 0}
-header p.intro{color:var(--soft);margin:14px auto 0;max-width:52ch}
+header{text-align:center}
+header h1{font-size:clamp(34px,9vw,46px);color:var(--red)}
+header h1 span{color:var(--green)}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:var(--card);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:700;color:var(--soft);box-shadow:0 2px 8px rgba(160,60,40,.08)}
+.chip b{color:var(--red)}
+.tabs{display:flex;background:var(--card);border-radius:18px;padding:5px;margin:16px 0;box-shadow:0 2px 12px rgba(160,60,40,.08)}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:14px;background:none;font-weight:800;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff}
 </style>
-<nav><a href="/">← Back to the main site</a></nav>
 <header>
-  <h1>Anna's Lab</h1>
-  <p class="gold">Lead by curiosity, in practice.</p>
-  <p class="intro">Small things I build to explore ideas. Some are playful, some are useful, and each one shows a little of how I think: start with a question, then iterate until it feels right.</p>
+  <h1>Focus<span>Tomato</span></h1>
+  <div class="chips"><span class="chip">Streak <b id="streak">0</b> days</span><span class="chip">Today <b id="today">0</b> tomatoes</span></div>
 </header>
+<nav class="tabs" role="tablist">
+  <button role="tab" id="t-timer" aria-selected="true" data-v="timer">Timer</button>
+  <button role="tab" id="t-tasks" aria-selected="false" data-v="tasks">Tasks</button>
+  <button role="tab" id="t-harvest" aria-selected="false" data-v="harvest">Harvest</button>
+</nav>
 
 <style>
-main{max-width:1000px;margin:0 auto;padding:30px 20px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),340px));justify-content:center;gap:24px}
-.card{background:var(--card);color:var(--cardink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 30px rgba(0,0,0,.3);text-decoration:none;transition:transform .2s}
-.card:hover{transform:translateY(-4px)}
-.pic{background:#163a63;aspect-ratio:16/10;display:block}
-.pic svg{width:100%;height:100%;display:block}
-.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h2{font-size:23px}
-.card p{margin:0;font-size:16px}
-.idea{font-style:italic;color:#5a6577}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
-.meta span{font-size:13px;font-weight:700;background:#eef2f8;color:#2f4f86;border-radius:99px;padding:3px 10px}
-.go{font-weight:700;color:#b3322c;margin-top:4px}
+.card{background:var(--card);border-radius:28px;padding:20px 18px 22px;box-shadow:0 10px 30px rgba(160,60,40,.12)}
+.modes{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.modes button{min-height:40px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--chip);font-weight:800;color:var(--soft);font-size:14px}
+.modes button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.stage{position:relative;width:min(300px,78vw);margin:10px auto 0}
+.stage svg{display:block;width:100%;height:auto}
+#tomato{transform-origin:150px 175px;transition:transform .3s}
+.st-focus #tomato{animation:breathe 4s ease-in-out infinite}
+.st-break #tomato{animation:sway 5s ease-in-out infinite}
+.st-done #tomato{animation:hop .6s ease-in-out 3}
+@keyframes breathe{50%{transform:scale(1.03)}}
+@keyframes sway{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes hop{50%{transform:translateY(-14px)}}
+.face{display:none}
+.st-idle .f-idle,.st-focus .f-focus,.st-break .f-break,.st-done .f-done{display:inline}
+.zz{animation:zz 2.4s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,6px)}50%{opacity:1}100%{opacity:0;transform:translate(6px,-10px)}}
+.pomname{text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:-4px}
+.time{text-align:center;font-size:clamp(54px,15vw,72px);color:var(--red);letter-spacing:1px;margin-top:2px;font-variant-numeric:tabular-nums}
+.label{text-align:center;font-weight:800;color:var(--soft);margin-top:2px}
+.active{display:block;text-align:center;margin:8px auto 0;font-size:14px;color:var(--soft);min-height:21px}
+.active b{color:var(--ink)}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:14px}
+.round{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--chip);display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--soft)}
+#play{width:78px;height:78px;border:0;background:var(--green);color:#fff;font-size:30px;box-shadow:0 8px 20px rgba(63,155,79,.35)}
+#play.on{background:var(--red);box-shadow:0 8px 20px rgba(232,65,47,.35)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--red)}
+.meta{text-align:center;font-size:14px;color:var(--soft);margin:6px 0 0}
+.row2{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ghost{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--red);background:transparent;color:var(--red);font-weight:800;font-size:14px}
+
+.bob{margin-top:18px;background:light-dark(#f4ecfd,#2c2147);border-radius:22px;padding:16px;text-align:left;color:light-dark(#1B1838,#eeeffc)}
+.bobtop{display:flex;align-items:center;gap:10px}
+.bobsvg{width:64px;flex:none;overflow:visible}
+.bobbody{animation:bobb 3s ease-in-out infinite}
+.barm{transform-box:view-box;transform-origin:90px 72px;animation:wave 2.4s ease-in-out infinite}
+@keyframes bobb{50%{transform:translateY(-3px)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-25deg)}}
+.bobsay{margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;line-height:1.3;color:light-dark(#6A2BC2,#c79bff)}
+.ideas{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ideas li{background:light-dark(#fff,#3a2d5c);border-radius:14px;padding:10px 12px}
+.ideas b{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.ideas b span{color:light-dark(#6A2BC2,#c79bff);white-space:nowrap}
+.ideas p{margin:2px 0 0;font-size:14px;color:light-dark(#55557A,#a8aace)}
+.bobbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+.bobbtn{min-height:40px;padding:0 16px;border-radius:99px;border:2px solid #6A2BC2;background:none;color:light-dark(#6A2BC2,#c79bff);font-weight:800;font-size:14px}
+.boblink{font-weight:800;font-size:14px;color:light-dark(#6A2BC2,#c79bff)}
+#settings{margin-top:14px;border-top:2px dashed var(--line);padding-top:14px;display:none}
+#settings.open{display:block}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.times label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:var(--soft);text-align:center}
+.times input{min-height:44px;font-size:18px;text-align:center;border-radius:12px;border:2px solid var(--line);background:var(--chip);font-weight:800}
+.presets{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.presets button{min-height:36px;padding:0 12px;border-radius:99px;border:2px solid var(--line);background:none;font-size:13px;font-weight:800;color:var(--soft)}
 </style>
-<main>
-  <a class="card" href="fortune/">
-    <span class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">
-      <rect width="320" height="200" fill="#163a63"/>
-      <g fill="#f7b9cb"><circle cx="34" cy="26" r="5"/><circle cx="48" cy="34" r="4"/><circle cx="286" cy="26" r="5"/><circle cx="272" cy="34" r="4"/></g>
-      <ellipse cx="150" cy="150" rx="92" ry="26" fill="#ece5d6" stroke="#6b4a30" stroke-width="1.5"/>
-      <path d="M150 88 C120 84 96 100 90 132 C108 124 128 124 142 132 L150 140 Z" fill="#e7ad4f"/>
-      <path d="M150 88 C180 84 204 100 210 132 C192 124 172 124 158 132 L150 140 Z" fill="#d99a40"/>
-      <path d="M150 92 C142 104 140 122 144 132 L150 140" fill="none" stroke="#a8691e" stroke-width="2"/>
-      <rect x="70" y="126" width="30" height="7" fill="#fffdf7" transform="rotate(-10 85 130)"/>
-      <path d="M252 100 C253 122 255 136 257 144 Q270 149 283 144 C285 136 287 122 288 100 Z" fill="#ece5d6"/>
-      <ellipse cx="270" cy="100" rx="18" ry="4" fill="#d4c487" stroke="#6b4a30" stroke-width="1.2"/>
-      <circle cx="263" cy="118" r="4" fill="#7f9bd0"/><circle cx="277" cy="130" r="4" fill="#7f9bd0"/>
-    </svg></span>
-    <span class="body">
-      <h2>Fortune Cookie Calendar</h2>
-      <p>An advent calendar for January. Crack open one fortune cookie a day for a small boost.</p>
-      <p class="idea">The question: why should the surprises stop on 24 December?</p>
-      <span class="meta"><span>December 2026</span><span>English</span><span>Interactive</span></span>
-      <span class="go">Open the calendar →</span>
-    </span>
-  </a>
-</main>
+<section id="v-timer" class="card">
+  <div class="modes" role="group" aria-label="Mode">
+    <button data-m="focus" aria-pressed="true">Focus</button>
+    <button data-m="short" aria-pressed="false">Short break</button>
+    <button data-m="long" aria-pressed="false">Long break</button>
+  </div>
+  <div class="stage st-idle" id="stage">
+    <svg viewBox="0 0 300 300" role="img" aria-label="Pom the tomato">
+      <circle cx="150" cy="150" r="138" fill="none" stroke="var(--line)" stroke-width="12"/>
+      <circle id="ring" cx="150" cy="150" r="138" fill="none" stroke="#e8412f" stroke-width="12" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="867" stroke-dashoffset="0"/>
+      <g id="tomato">
+        <ellipse cx="150" cy="248" rx="70" ry="9" fill="#000" opacity=".08"/>
+        <path d="M150 92 C210 88 238 128 236 170 C234 218 196 246 150 246 C104 246 66 218 64 170 C62 128 90 88 150 92 Z" fill="#e8412f"/>
+        <path d="M150 92 C210 88 238 128 236 170 C234 218 196 246 150 246 C190 230 214 200 214 166 C214 124 190 100 150 92 Z" fill="#c9301f" opacity=".55"/>
+        <ellipse cx="108" cy="128" rx="16" ry="9" fill="#fff" opacity=".45" transform="rotate(-30 108 128)"/>
+        <g fill="#3f9b4f">
+          <path d="M150 96 L128 78 L140 98 L112 96 L138 106 L126 120 L150 108 L174 120 L162 106 L188 96 L160 98 L172 78 Z"/>
+          <rect x="146" y="64" width="8" height="26" rx="4"/>
+        </g>
+        <ellipse cx="104" cy="192" rx="14" ry="8" fill="#ff8a7a" opacity=".7"/>
+        <ellipse cx="196" cy="192" rx="14" ry="8" fill="#ff8a7a" opacity=".7"/>
+        <g class="face f-idle">
+          <circle cx="122" cy="168" r="11" fill="#2b120e"/><circle cx="178" cy="168" r="11" fill="#2b120e"/>
+          <circle cx="126" cy="164" r="4" fill="#fff"/><circle cx="182" cy="164" r="4" fill="#fff"/>
+          <path d="M128 200 Q150 220 172 200" fill="none" stroke="#2b120e" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <g class="face f-focus">
+          <path d="M110 150 Q122 144 134 149 M190 150 Q178 144 166 149" fill="none" stroke="#2b120e" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="122" cy="170" r="10" fill="#2b120e"/><circle cx="178" cy="170" r="10" fill="#2b120e"/>
+          <circle cx="125" cy="167" r="3.5" fill="#fff"/><circle cx="181" cy="167" r="3.5" fill="#fff"/>
+          <path d="M134 202 Q150 214 166 202" fill="none" stroke="#2b120e" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <g class="face f-break">
+          <path d="M110 170 Q122 180 134 170 M166 170 Q178 180 190 170" fill="none" stroke="#2b120e" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="150" cy="206" rx="9" ry="7" fill="#2b120e"/>
+          <g fill="#b07a70" font-family="Fredoka,sans-serif" font-weight="700"><text class="zz" x="206" y="118" font-size="22">z</text><text class="zz" x="222" y="96" font-size="28" style="animation-delay:.8s">z</text></g>
+        </g>
+        <g class="face f-done">
+          <path d="M122 154 l4 10 11 1 -8 7 3 11 -10 -6 -10 6 3 -11 -8 -7 11 -1z M178 154 l4 10 11 1 -8 7 3 11 -10 -6 -10 6 3 -11 -8 -7 11 -1z" fill="#ffd84d" stroke="#2b120e" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M122 196 Q150 230 178 196 Z" fill="#2b120e"/>
+          <path d="M136 210 Q150 220 164 210 Q150 226 136 210" fill="#ff8a7a"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="pomname">Pom</div>
+  <div class="time big" id="time" aria-live="off">25:00</div>
+  <div class="label" id="label">Ready when you are</div>
+  <span class="active" id="activeTask"></span>
+  <div class="ctrl">
+    <button class="round" id="reset" aria-label="Reset timer">↺</button>
+    <button class="round" id="play" aria-label="Start">▶</button>
+    <button class="round" id="skip" aria-label="Skip to next">⏭</button>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <p class="meta" id="meta">Session 1 · 4 focus sessions until a long break</p>
+  <div class="bob" id="bobCard" hidden>
+    <div class="bobtop">
+      <svg viewBox="0 0 120 120" aria-hidden="true" class="bobsvg"><defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A2BC2"/><stop offset="1" stop-color="#D3156E"/></linearGradient></defs>
+        <g class="bobbody"><path class="barm" d="M90 72 L104 56" fill="none" stroke="#D3156E" stroke-width="7" stroke-linecap="round"/><path d="M30 72 L16 88" fill="none" stroke="#6A2BC2" stroke-width="7" stroke-linecap="round"/>
+        <path d="M60 26 C82 24 96 44 95 66 C94 88 80 99 60 99 C38 99 25 88 25 68 C25 46 40 27 60 26 Z" fill="url(#bg2)"/>
+        <ellipse cx="48" cy="100" rx="9" ry="4.5" fill="#6A2BC2"/><ellipse cx="72" cy="100" rx="9" ry="4.5" fill="#D3156E"/>
+        <ellipse cx="48" cy="63" rx="4.2" ry="5.4" fill="#1B1838"/><ellipse cx="72" cy="63" rx="4.2" ry="5.4" fill="#1B1838"/>
+        <circle cx="49.5" cy="61" r="1.4" fill="#fff"/><circle cx="73.5" cy="61" r="1.4" fill="#fff"/>
+        <path d="M54 73 Q60 79 66 73" fill="none" stroke="#1B1838" stroke-width="2.6" stroke-linecap="round"/></g></svg>
+      <div><p class="bobsay" id="bobSay">Hi, I'm Bob! Here's a break idea from me.</p></div>
+    </div>
+    <ol class="ideas" id="ideas"></ol>
+    <div class="bobbtns"><button class="bobbtn" id="bobMore">Another idea</button><a class="boblink" id="bobLink" href="/lab/pause/">Plan a full break with Bob →</a></div>
+  </div>
+
+  <div class="row2">
+    <button class="ghost" id="test">🔔 Test sound</button>
+    <button class="ghost" id="setBtn" aria-expanded="false">⚙ Custom times</button>
+  </div>
+  <div id="settings">
+    <div class="times">
+      <label>Focus (min)<input id="inFocus" type="number" min="1" max="120" inputmode="numeric"></label>
+      <label>Short (min)<input id="inShort" type="number" min="1" max="60" inputmode="numeric"></label>
+      <label>Long (min)<input id="inLong" type="number" min="1" max="90" inputmode="numeric"></label>
+    </div>
+    <div class="presets">
+      <button data-p="25,5,15">Classic 25 / 5</button>
+      <button data-p="45,10,20">Deep 45 / 10</button>
+      <button data-p="50,10,30">Long 50 / 10</button>
+    </div>
+  </div>
+</section>
 
 <style>
-footer{text-align:center;padding:30px 20px 50px;color:var(--soft);font-size:15px}
+#v-tasks form{display:grid;grid-template-columns:1fr;gap:10px}
+#v-tasks .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#v-tasks input,#v-tasks select{min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--chip);padding:0 12px;font-size:16px;font-weight:700}
+#v-tasks label{font-size:13px;font-weight:800;color:var(--soft);display:flex;flex-direction:column;gap:4px}
+.add{min-height:48px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:16px}
+.list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list li{display:flex;align-items:center;gap:10px;background:var(--chip);border:2px solid transparent;border-radius:16px;padding:10px 12px}
+.list li.cur{border-color:var(--red)}
+.list li.done .tt{text-decoration:line-through;opacity:.55}
+.prio{width:12px;height:12px;border-radius:50%;flex:none}
+.p-high{background:#e8412f}.p-med{background:#f5b93c}.p-low{background:#3f9b4f}
+.tt{flex:1;font-weight:800;text-align:left;background:none;border:0;padding:6px 0;min-height:40px}
+.cnt{font-size:13px;font-weight:800;color:var(--soft);white-space:nowrap}
+.ico{width:40px;height:40px;border-radius:12px;border:0;background:none;font-size:18px;color:var(--soft)}
+.empty{text-align:center;color:var(--soft);margin:18px 0 4px}
+.hint{font-size:14px;color:var(--soft);margin:12px 0 0;text-align:center}
 </style>
-<footer>
-  <p>Anna Farman Berg · Made by Anna &amp; Claude</p>
-</footer>
+<section id="v-tasks" class="card" hidden>
+  <form id="taskForm">
+    <label>What will you focus on?<input id="taskTitle" placeholder="e.g. Plan next week's priorities" maxlength="80" autocomplete="off"></label>
+    <div class="two">
+      <label>Priority<select id="taskPrio"><option value="high">High</option><option value="med" selected>Medium</option><option value="low">Low</option></select></label>
+      <label>Tomatoes needed<input id="taskEst" type="number" min="1" max="20" value="2" inputmode="numeric"></label>
+    </div>
+    <button class="add" type="submit">Add task</button>
+  </form>
+  <ul class="list" id="taskList"></ul>
+  <p class="hint">Tap a task to make it active. Each finished focus session adds a tomato to it.</p>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--chip);border-radius:18px;padding:14px 8px;text-align:center}
+.stat .big{font-size:34px;color:var(--red)}
+.stat span{display:block;font-size:13px;font-weight:800;color:var(--soft)}
+.basket{margin:18px 0 0;min-height:44px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:30px}
+.basket p{font-size:15px;color:var(--soft);margin:0}
+.bars{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.bar .top{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:14px}
+.bar .top span:last-child{color:var(--soft);white-space:nowrap}
+.track{height:10px;border-radius:99px;background:var(--line);margin-top:4px;overflow:hidden}
+.fill{height:100%;border-radius:99px;background:var(--red)}
+.fill.full{background:var(--green)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:110px;margin-top:18px}
+.week div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;font-weight:800;color:var(--soft)}
+.week i{display:block;width:70%;border-radius:8px 8px 4px 4px;background:var(--red);min-height:4px}
+.week b{font-size:12px;color:var(--ink)}
+#v-harvest h2{font-size:20px;margin-top:22px}
+</style>
+<section id="v-harvest" class="card" hidden>
+  <div class="stats">
+    <div class="stat"><div class="big" id="hToday">0</div><span>tomatoes today</span></div>
+    <div class="stat"><div class="big" id="hStreak">0</div><span>day streak</span></div>
+    <div class="stat"><div class="big" id="hMin">0</div><span>focus minutes today</span></div>
+  </div>
+  <div class="basket" id="basket"></div>
+  <h2>Last 7 days</h2>
+  <div class="week" id="week"></div>
+  <h2>Tasks</h2>
+  <div class="bars" id="bars"></div>
+</section>
+
+<style>
+footer{text-align:center;color:var(--soft);font-size:14px;margin-top:26px}
+</style>
+<footer><p style="margin:0 0 8px"><a href="/lab/" style="color:inherit;font-weight:800">Explore more in Anna's Lab →</a></p>Pom works with <a href="/lab/pause/" style="color:inherit;font-weight:800">Bob, The Pause Generator</a><br>Made by Anna &amp; Claude · Lead by curiosity, in practice.</footer>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='focustomato-v2';
+const pad=n=>String(n).padStart(2,'0');
+const dayKey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={times:{focus:25,short:5,long:15},tasks:[],active:null,log:{},mins:{},cycle:0};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+let mode='focus',running=false,endAt=0,remain=S.times.focus*60,total=remain,tick=null,doneTimer=null;
+
+/* sound */
+let ctx=null;
+function audio(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume()}catch(e){}return ctx}
+function chime(){const a=audio();if(!a)return;[659,784,1047].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;const t=a.currentTime+i*.28;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.65)})}
+
+/* views */
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['timer','tasks','harvest'].forEach(v=>$('v-'+v).hidden=v!==b.dataset.v);
+  if(b.dataset.v==='harvest')drawHarvest();
+}));
+
+/* timer */
+const ringLen=2*Math.PI*138;
+function face(st){$('stage').className='stage st-'+st}
+function fmt(s){s=Math.max(0,Math.ceil(s));return pad(Math.floor(s/60))+':'+pad(s%60)}
+function draw(){
+  $('time').textContent=fmt(remain);
+  $('ring').style.strokeDashoffset=String(ringLen*(1-remain/total));
+  $('ring').setAttribute('stroke',mode==='focus'?'#e8412f':'#3f9b4f');
+  document.title=(running?fmt(remain)+' · ':'')+'FocusTomato';
+  $('play').textContent=running?'❚❚':'▶';$('play').classList.toggle('on',running);$('play').setAttribute('aria-label',running?'Pause':'Start');
+  const n=S.cycle%4;document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i<n));
+  $('meta').textContent='Focus session '+(S.cycle%4+1)+' of 4 · then a long break';
+  const t=S.tasks.find(x=>x.id===S.active&&!x.done);
+  $('activeTask').innerHTML=t?'Working on: <b>'+esc(t.title)+'</b>':'';
+}
+function setMode(m,keepFace){
+  mode=m;running=false;clearInterval(tick);total=remain=S.times[m]*60;
+  document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  $('label').textContent=m==='focus'?'Pom is ready to focus':'Time for a break';
+  if(!keepFace)face('idle');
+  showBob();
+  draw();
+}
+function start(){
+  audio();try{(window.dataLayer=window.dataLayer||[]).push({event:'pom_start',pom_mode:mode})}catch(e){}running=true;endAt=Date.now()+remain*1000;
+  face(mode==='focus'?'focus':'break');
+  $('label').textContent=mode==='focus'?'Focus time!':mode==='short'?'Short break, breathe':'Long break, stretch';
+  clearInterval(tick);tick=setInterval(step,250);draw();
+}
+function pause(){running=false;clearInterval(tick);remain=Math.max(0,(endAt-Date.now())/1000);$('label').textContent='Paused';face('idle');draw()}
+function step(){remain=(endAt-Date.now())/1000;if(remain<=0){remain=0;finish();return}draw()}
+function finish(){
+  clearInterval(tick);running=false;chime();
+  if(mode==='focus'){
+    const k=dayKey(new Date());S.log[k]=(S.log[k]||0)+1;S.mins[k]=(S.mins[k]||0)+S.times.focus;S.cycle++;
+    const t=S.tasks.find(x=>x.id===S.active&&!x.done);if(t)t.got++;
+    save();face('done');$('label').textContent='Pom is proud of you! 🍅';draw();updateChips();renderTasks();
+    clearTimeout(doneTimer);doneTimer=setTimeout(()=>setMode(S.cycle%4===0?'long':'short',true),2600);
+  }else{
+    face('idle');setMode('focus');$('label').textContent='Break over. Ready for the next one?';
+  }
+}
+$('play').addEventListener('click',()=>running?pause():start());
+$('reset').addEventListener('click',()=>setMode(mode));
+$('skip').addEventListener('click',()=>{clearTimeout(doneTimer);setMode(mode==='focus'?(S.cycle%4===3?'long':'short'):'focus')});
+document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>{clearTimeout(doneTimer);setMode(b.dataset.m)}));
+$('test').addEventListener('click',()=>{chime();const was=$('stage').className;face('done');setTimeout(()=>{$('stage').className=was},1400)});
+
+
+/* Bob's break ideas (from The Pause Generator) */
+const IDEAS=[
+["Reach for the ceiling","Stand up, stretch both arms high, then lean slowly left and right.",1],
+["Shake it out","Shake your hands, arms and legs loose, then roll your shoulders back ten times.",1],
+["Look far away","Go to a window and rest your eyes on the farthest point you can see.",1],
+["Shoulder blade squeeze","Squeeze your shoulder blades together for five seconds. Ten times.",1],
+["Chin tucks","Gently pull your chin straight back and hold for three seconds. Ten times.",1],
+["Hand and wrist stretch","Arms out, gently bend your fingers back, then down. Good for mouse hands.",1],
+["Neck and shoulder release","Tilt your ear towards your shoulder for five breaths. Switch sides.",2],
+["Calf raises","Rise up on your toes and lower slowly. Three rounds of 15.",2],
+["Sit to stand","Stand up from your chair and sit back down without your hands. Ten times.",2],
+["Doorway chest opener","Forearms on a door frame, step gently forward and open your chest.",2],
+["Glass of water","Walk to the kitchen and drink a glass of water standing up. No phone.",2],
+["Wall push-ups","Hands on the wall, lower your chest towards it and push back. Two rounds of ten.",2],
+["Breathe by the window","Breathe in for four, hold for four, out for four, hold for four.",3],
+["One song, full volume","Put on a song you love and move to it. Nobody is watching.",4],
+["Take the stairs","Walk up and down a staircase three times, at a pace where you can still talk.",5],
+["Tea or coffee, slowly","Make a cup the slow way and wait for it standing up.",5],
+["Fresh air","Step outside or open a window wide. Ten deep breaths.",5],
+["Tidy one surface","Clear one surface only. Done is better than perfect.",5],
+["Walk around the block","Shoes on, out the door, one loop. Phone in your pocket.",10],
+["Small chore on your feet","Unload the dishwasher or hang the laundry.",10],
+["Proper walk","Pick a direction you rarely take and turn back halfway.",15]
+];
+const BOB_SAYS=["Hi, I'm Bob! Here's a break idea from me.","Pom worked hard. Your turn to move!","Screens can wait. Try this:","Up you get! How about this?"];
+function pickIdeas(mins){
+  const pool=[...IDEAS].sort(()=>Math.random()-.5);let left=mins;const out=[];const max=mins<=5?2:3;
+  for(const it of pool){if(out.length>=max)break;if(it[2]<=left){out.push(it);left-=it[2]}}
+  return out;
+}
+function showBob(){
+  const brk=mode!=='focus';$('bobCard').hidden=!brk;if(!brk)return;
+  const ideas=pickIdeas(S.times[mode]);
+  $('bobSay').textContent=BOB_SAYS[Math.floor(Math.random()*BOB_SAYS.length)];
+  $('ideas').innerHTML=ideas.map(i=>`<li><b>${esc(i[0])}<span>${i[1]?'':''}${i[2]} min</span></b><p>${esc(i[1])}</p></li>`).join('');
+}
+$('bobMore').addEventListener('click',()=>{showBob();try{(window.dataLayer=window.dataLayer||[]).push({event:'bob_another_idea'})}catch(e){}});
+
+/* settings */
+const ins={focus:$('inFocus'),short:$('inShort'),long:$('inLong')};
+function fillTimes(){for(const k in ins)ins[k].value=S.times[k]}
+function applyTimes(){for(const k in ins){const v=Math.round(+ins[k].value);if(v>=1&&v<=120)S.times[k]=v}save();if(!running)setMode(mode)}
+for(const k in ins)ins[k].addEventListener('change',applyTimes);
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{const [f,s,l]=b.dataset.p.split(',').map(Number);S.times={focus:f,short:s,long:l};fillTimes();save();if(!running)setMode(mode)}));
+$('setBtn').addEventListener('click',()=>{const o=$('settings').classList.toggle('open');$('setBtn').setAttribute('aria-expanded',o)});
+
+/* tasks */
+const prioLabel={high:'High',med:'Medium',low:'Low'};
+function renderTasks(){
+  const L=$('taskList');
+  if(!S.tasks.length){L.innerHTML='<li class="empty" style="background:none;justify-content:center">No tasks yet. Add one above.</li>';return}
+  const order={high:0,med:1,low:2};
+  const list=[...S.tasks].sort((a,b)=>(a.done-b.done)||(order[a.prio]-order[b.prio]));
+  L.innerHTML=list.map(t=>`<li class="${t.done?'done':''} ${t.id===S.active&&!t.done?'cur':''}" data-id="${t.id}">
+    <span class="prio p-${t.prio}" title="${prioLabel[t.prio]} priority"></span>
+    <button class="tt" data-a="act">${esc(t.title)}</button>
+    <span class="cnt">${'🍅'.repeat(Math.min(t.got,6))}${t.got>6?'+':''} ${t.got}/${t.est}</span>
+    <button class="ico" data-a="done" aria-label="${t.done?'Mark as not done':'Mark as done'}">${t.done?'↺':'✓'}</button>
+    <button class="ico" data-a="del" aria-label="Delete task">✕</button></li>`).join('');
+}
+$('taskList').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const id=b.closest('li').dataset.id;const t=S.tasks.find(x=>x.id===id);if(!t)return;
+  if(b.dataset.a==='act'&&!t.done)S.active=S.active===id?null:id;
+  if(b.dataset.a==='done'){t.done=!t.done;if(t.done&&S.active===id)S.active=null}
+  if(b.dataset.a==='del'){S.tasks=S.tasks.filter(x=>x.id!==id);if(S.active===id)S.active=null}
+  save();renderTasks();draw();
+});
+$('taskForm').addEventListener('submit',e=>{
+  e.preventDefault();const title=$('taskTitle').value.trim();if(!title)return;
+  const t={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,prio:$('taskPrio').value,est:Math.max(1,Math.min(20,+$('taskEst').value||1)),got:0,done:false};
+  S.tasks.push(t);if(!S.active)S.active=t.id;$('taskTitle').value='';save();renderTasks();draw();
+});
+
+/* harvest */
+function streak(){let n=0;const d=new Date();if(!S.log[dayKey(d)])d.setDate(d.getDate()-1);while(S.log[dayKey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function updateChips(){const k=dayKey(new Date());$('today').textContent=S.log[k]||0;$('streak').textContent=streak()}
+function drawHarvest(){
+  const k=dayKey(new Date()),n=S.log[k]||0;
+  $('hToday').textContent=n;$('hStreak').textContent=streak();$('hMin').textContent=S.mins[k]||0;
+  $('basket').innerHTML=n?'🍅'.repeat(Math.min(n,24))+(n>24?'<p>+'+(n-24)+' more</p>':''):'<p>Your basket is empty. Start a focus session to grow your first tomato.</p>';
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d});
+  const max=Math.max(1,...days.map(d=>S.log[dayKey(d)]||0));
+  $('week').innerHTML=days.map(d=>{const v=S.log[dayKey(d)]||0;return `<div><b>${v||''}</b><i style="height:${Math.max(4,v/max*70)}%"></i>${d.toLocaleDateString('en',{weekday:'short'}).slice(0,2)}</div>`}).join('');
+  const ts=S.tasks.filter(t=>t.got>0||!t.done);
+  $('bars').innerHTML=ts.length?ts.map(t=>{const p=Math.min(100,t.got/t.est*100);return `<div class="bar"><div class="top"><span>${esc(t.title)}</span><span>${t.got}/${t.est} 🍅</span></div><div class="track"><div class="fill ${p>=100?'full':''}" style="width:${p}%"></div></div></div>`}).join(''):'<p class="hint">Add tasks to see their progress here.</p>';
+}
+
+fillTimes();setMode('focus');renderTasks();updateChips();
+}
+</script>
 </body>
 </html>
