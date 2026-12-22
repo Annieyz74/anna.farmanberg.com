@@ -48,13 +48,14 @@ header p.intro{color:var(--soft);margin:14px auto 0;max-width:52ch}
 </header>
 
 <style>
-main{max-width:1000px;margin:0 auto;padding:30px 20px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),340px));justify-content:center;gap:24px}
+main{max-width:1080px;margin:0 auto;padding:30px 20px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px}
+@media(min-width:960px){main{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{background:var(--card);color:var(--cardink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 30px rgba(0,0,0,.3);text-decoration:none;transition:transform .2s}
 .card:hover{transform:translateY(-4px)}
 .pic{background:#163a63;aspect-ratio:16/10;display:block}
 .pic svg{width:100%;height:100%;display:block}
 .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h2{font-size:23px}
+.card h2{font-size:21px}
 .card p{margin:0;font-size:16px}
 .idea{font-style:italic;color:#5a6577}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
