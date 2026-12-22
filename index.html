@@ -1,95 +1,1798 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-NVQH8B9J');</script>
-<!-- End Google Tag Manager -->
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anna's Lab</title>
-<meta name="description" content="Small things Anna Farman Berg builds to explore ideas. Lead by curiosity, in practice.">
-<meta property="og:title" content="Anna's Lab">
-<meta property="og:description" content="Small things I build to explore ideas. Lead by curiosity, in practice.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0f2a4a;--bg2:#163a63;--ink:#f4f8fc;--soft:#b9cde3;--gold:#e9c464;--card:#fffdf7;--cardink:#13233a}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;min-height:100vh}
-h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
-a{color:inherit}
-a:focus-visible{outline:3px solid #fff;outline-offset:4px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-NVQH8B9J');</script>
+  <!-- End Google Tag Manager -->
+
+  <meta name="google" content="notranslate">
+  <meta charset="UTF-8" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KMV3MZ5VDC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KMV3MZ5VDC');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anna Farman Berg</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%232E63B6'/><text x='50%25' y='54%25' font-family='Montserrat,sans-serif' font-size='22' font-weight='700' fill='white' text-anchor='middle' dominant-baseline='middle'>AFB</text></svg>"/>
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="Anna Farman Berg — Lead with curiosity." />
+  <meta property="og:description" content="Senior customer-driven commercial professional. Curious by nature. Relationship-driven. Focused on value realization." />
+  <meta property="og:url" content="https://annafarmanberg.com" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Anna Farman Berg — Lead with curiosity." />
+  <meta name="twitter:description" content="Senior customer-driven commercial professional. Curious by nature. Relationship-driven. Focused on value realization." />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep-navy:     #0B2A5B;
+      --signature:     #2E63B6;
+      --light-blue:    #B6C3D5;
+      --calm-grey:     #D9DEE5;
+      --soft-white:    #F2F4F7;
+      --soft-black:    #1A1A1A;
+      --warm-sand:     #E8E3DA;
+      --glow:          rgba(255,255,255,0.25);
+    }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--soft-black);
+      background: #fff;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(11,42,91,0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    nav .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 36px;
+    }
+
+    nav ul a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--light-blue);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: #fff; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--deep-navy) 0%, var(--signature) 55%, var(--light-blue) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 140px 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 60px; right: 60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-line {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-line svg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--light-blue);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.2s;
+    }
+
+    .hero-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.4s;
+    }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      color: var(--light-blue);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.6s;
+    }
+
+    .hero-sub {
+      font-family: 'Lato', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 44px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.8s;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 14px 32px;
+      background: transparent;
+      border: 2px solid rgba(255,255,255,0.5);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.25s, border-color 0.25s;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 1s;
+    }
+
+    .hero-cta:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: #fff;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 96px 60px; }
+    section:nth-child(even) { background: var(--soft-white); }
+
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--signature);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 48px;
+      max-width: 600px;
+    }
+
+    /* ── ABOUT ── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      max-width: 1100px;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #3a3a3a;
+      margin-bottom: 20px;
+    }
+
+    .about-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--deep-navy);
+      line-height: 1.6;
+      border-left: 3px solid var(--light-blue);
+      padding-left: 28px;
+      margin-top: 8px;
+    }
+
+    /* ── WHAT I BRING ── */
+    #bring .bring-intro {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #3a3a3a;
+      max-width: 600px;
+      margin-bottom: 56px;
+    }
+
+    .bring-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      max-width: 1100px;
+    }
+
+    .bring-card {
+      padding: 32px 28px;
+      background: #fff;
+      border: 1px solid var(--calm-grey);
+      border-radius: 8px;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .bring-card:hover {
+      box-shadow: 0 8px 32px rgba(11,42,91,0.1);
+      transform: translateY(-4px);
+    }
+
+    .bring-card .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .bring-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 10px;
+    }
+
+    .bring-card p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #555;
+    }
+
+    /* ── WHO I AM ── */
+    #who { background: var(--deep-navy); }
+    #who .section-label { color: var(--light-blue); }
+    #who .section-title { color: #fff; }
+
+    .who-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+    }
+
+    @media (max-width: 768px) {
+      .who-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .who-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .who-card {
+      padding: 28px 24px;
+      border: 1px solid rgba(182,195,213,0.25);
+      border-radius: 8px;
+      transition: background 0.25s;
+    }
+
+    .who-card:hover { background: rgba(255,255,255,0.06); }
+
+    .who-card .card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+
+    .who-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--light-blue);
+      margin-bottom: 8px;
+    }
+
+    .who-card p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience .exp-company {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 4px;
+    }
+
+    #experience .exp-period {
+      font-size: 0.85rem;
+      color: var(--signature);
+      font-weight: 600;
+      margin-bottom: 28px;
+      letter-spacing: 0.05em;
+    }
+
+    .exp-roles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin-bottom: 48px;
+    }
+
+    .exp-role {
+      padding: 28px;
+      background: #fff;
+      border-left: 3px solid var(--signature);
+      border-radius: 0 8px 8px 0;
+      box-shadow: 0 2px 12px rgba(11,42,91,0.06);
+    }
+
+    .exp-role h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 6px;
+    }
+
+    .exp-role .role-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--signature);
+      margin-bottom: 12px;
+    }
+
+    .exp-role p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #555;
+    }
+
+    /* ── ADVISORY ── */
+    #advisory {
+      background: linear-gradient(135deg, var(--deep-navy) 0%, var(--signature) 100%);
+      text-align: center;
+    }
+
+    #advisory .section-label { color: var(--light-blue); }
+    #advisory .section-title { color: #fff; margin: 0 auto 20px; }
+
+    #advisory .advisory-text {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    /* ── BLOG ── */
+    #blog {
+      text-align: center;
+      background: var(--soft-white);
+    }
+
+    #blog .section-title { margin: 0 auto 20px; }
+
+    #blog .blog-text {
+      font-size: 1rem;
+      color: #555;
+      max-width: 480px;
+      margin: 0 auto 32px;
+      line-height: 1.75;
+    }
+
+    #blog .blog-link {
+      display: inline-block;
+      padding: 14px 32px;
+      background: var(--signature);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.25s;
+    }
+
+    #blog .blog-link:hover { background: var(--deep-navy); }
+
+    /* ── CONTACT ── */
+    #contact { text-align: center; }
+    #contact .section-title { margin: 0 auto 16px; }
+
+    #contact .contact-sub {
+      font-size: 1rem;
+      color: #555;
+      max-width: 440px;
+      margin: 0 auto 40px;
+      line-height: 1.75;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .btn-primary {
+      background: var(--signature);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--deep-navy); }
+
+    .btn-secondary {
+      border: 2px solid var(--signature);
+      color: var(--signature);
+      background: transparent;
+    }
+
+    .btn-secondary:hover {
+      background: var(--signature);
+      color: #fff;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep-navy);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 28px 60px;
+      font-size: 0.8rem;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      nav ul { gap: 20px; }
+      #hero { padding: 120px 24px 60px; }
+      section { padding: 72px 24px; }
+      #about .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      footer { padding: 24px; }
+    }
+
+    /* ── HAMBURGER MENU ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--deep-navy);
+        flex-direction: column;
+        gap: 0;
+        padding: 16px 0;
+      }
+
+      nav ul.open { display: flex; }
+
+      nav ul li a {
+        display: block;
+        padding: 12px 24px;
+        font-size: 0.9rem;
+      }
+
+      nav { position: fixed; flex-wrap: wrap; }
+
+      /* Beyond the resume — foto under text på mobil */
+      #beyond .about-grid,
+      #beyond > div[style*="grid"] {
+        grid-template-columns: 1fr !important;
+      }
+
+      #beyond img {
+        width: 60% !important;
+        margin: 0 auto;
+        display: block;
+      }
+    }
+
+    /* ── HIDE GOOGLE TRANSLATE BANNER ── */
+    .goog-te-banner-frame { display: none !important; }
+    .goog-te-menu-value:hover { text-decoration: none !important; }
+    body { top: 0 !important; }
+    #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+
+    /* ── LANG SWITCHER ── */
+    .lang-switcher { display: flex; align-items: center; gap: 4px; }
+    .lang-btn { font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); background: transparent; border: none; cursor: pointer; padding: 4px 6px; transition: color 0.2s; }
+    .lang-btn:hover, .lang-btn.active { color: #fff; }
+
+    /* ── ORBIT SECTION ──────────────────────────────────── */
+/* ── ORBIT SECTION ──────────────────────────────────── */
+    .orbit-section {
+      background: #0A0F2A;
+      background-image:
+        radial-gradient(ellipse 900px 700px at 50% 45%, #131B42 0%, #0C1233 45%, #0A0F2A 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Noise grain layer */
+    .orbit-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px 200px;
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 0;
+    }
+    /* Vignette layer */
+    .orbit-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(2,4,10,0.65) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orbit-section > * { position: relative; z-index: 1;
+      padding: 4rem 1.5rem 3rem;
+    }
+
+
+    /* ── ORBIT STARS + ROTATION ─────────────────────────── */
+    .orbit-section > .orbit-stars {
+      position: absolute; inset: 0; padding: 0; z-index: 0;
+      pointer-events: none; overflow: hidden;
+    }
+    .orbit-star {
+      position: absolute; border-radius: 50%; background: #F2F4F7;
+      animation: orbitTwinkle var(--d, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes orbitTwinkle { 0%,100% { opacity: .12; } 50% { opacity: .75; } }
+    @media (prefers-reduced-motion: reduce) { .orbit-star { animation: none; opacity: .4; } }
+
+    /* ── HEADER ─────────────────────────────────────────── */
+    .orbit-label {
+      display: block;
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(182,195,213,0.75);
+      margin-bottom: 0.5rem;
+    }
+    .orbit-subtitle {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 0;
+    }
+
+    /* ── ORBIT VIEWPORT (desktop) ───────────────────────── */
+    .orbit-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 816px;
+      height: 600px;
+      margin: 0 auto;
+    }
+
+    /* ── SVG RINGS ──────────────────────────────────────── */
+    .orbit-svg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    /* ── CENTER HUB ─────────────────────────────────────── */
+    .orbit-hub {
+      position: absolute;
+      left: 50%; top: 300px;
+      transform: translate(-50%, -50%);
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+      border: 0.5px solid rgba(255,255,255,0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 10;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .orbit-hub:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(255,255,255,0.38);
+    }
+    .orbit-hub-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+    .orbit-hub-text {
+      font-size: 7.5px;
+      color: rgba(255,255,255,0.32);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.6;
+    }
+
+    /* ── SATELLITES (desktop) ───────────────────────────── */
+    .satellite {
+      position: absolute;
+      text-decoration: none;
+      width: 92px; height: 92px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      transform: translate(-50%, -50%);
+      transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1),
+                  background 0.28s ease,
+                  border-color 0.28s ease;
+    }
+    .satellite:hover,
+    .satellite:focus {
+      transform: translate(-50%, -50%) scale(1.13);
+      outline: none;
+    }
+    .satellite-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .satellite-name {
+      font-size: 9.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-top: 6px;
+      text-align: center;
+      line-height: 1.35;
+      padding: 0 4px;
+    }
+
+    /* ── DESCRIPTION (desktop hover state) ─────────────── */
+    .orbit-desc {
+      text-align: center;
+      padding: 0 3rem;
+      min-height: 46px;
+      margin-top: -0.25rem;
+    }
+    .orbit-desc p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.38);
+      font-style: italic;
+      line-height: 1.65;
+      transition: color 0.25s ease;
+    }
+
+    /* ── PILLAR TAGS ────────────────────────────────────── */
+    .orbit-tags {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      padding: 0 1.5rem;
+    }
+    /* ── PILLAR TAGS ────────────────────────────────────── */
+    .orbit-tag {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      border: 0.5px solid rgba(255,255,255,0.18);
+      padding: 5px 14px;
+      border-radius: 20px;
+      cursor: default;
+      text-decoration: none;
+      display: inline-block;
+      position: relative;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    /* Underline drawn via ::after pseudo-element */
+    .orbit-tag::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 4px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .orbit-tag:hover {
+      color: #fff;
+      border-color: rgba(255,255,255,0.2);
+    }
+    .orbit-tag:hover::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    /* Per-pillar underline colors */
+    .pillar-leadership { --pillar-color: #A070E0; }
+    .pillar-career     { --pillar-color: #00C4A0; }
+    .pillar-ai         { --pillar-color: #50AAD2; }
+
+    .pillar-leadership::after { background: #A070E0; }
+    .pillar-career::after     { background: #00C4A0; }
+    .pillar-ai::after         { background: #50AAD2; }
+
+
+    /* ── THOUGHTS & REFLECTIONS MOBILE LINK ── */
+    .orbit-thoughts-mobile {
+      display: none;
+      text-align: center;
+      padding: 1rem 0 0.5rem;
+    }
+    .orbit-thoughts-link {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.38);
+      text-decoration: none;
+      border-bottom: 0.5px solid rgba(255,255,255,0.15);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+    .orbit-thoughts-link:hover { color: rgba(255,255,255,0.7); }
+    @media (max-width: 639px) {
+      .orbit-thoughts-mobile { display: block; }
+    }
+    /* ── MOBILE LAYOUT (<640px) ─────────────────────────── */
+    @media (max-width: 639px) {
+
+      /* Switch viewport to a 2-column card grid */
+      .orbit-viewport {
+        height: auto !important;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        padding: 2rem 0;
+        max-width: 400px;
+      }
+
+      /* Hide desktop-only elements */
+      .orbit-svg,
+      .orbit-hub,
+      .orbit-desc { display: none !important; }
+
+      /* Reflow satellites as cards */
+      .satellite {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 12px !important;
+        padding: 1.25rem 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        cursor: default;
+      }
+      .satellite:hover,
+      .satellite:focus {
+        transform: none !important;
+      }
+
+      /* Last satellite spans full width if it's the 5th (odd) */
+      .satellite:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        max-width: 180px;
+        justify-self: center;
+        align-items: center;
+      }
+
+      .satellite-name {
+        font-size: 8px;
+        margin-top: 10px;
+        text-align: left;
+        padding: 0;
+      }
+      .satellite:last-child:nth-child(odd) .satellite-name {
+        text-align: center;
+      }
+
+      /* Show description on mobile (always visible since no hover) */
+      .satellite-mobile-desc {
+        display: block !important;
+        font-size: 10.5px;
+        color: rgba(255,255,255,0.45);
+        font-style: italic;
+        line-height: 1.55;
+        margin-top: 8px;
+      }
+    }
+
+    /* ── Hide mobile descriptions on desktop ────────────── */
+    .satellite-mobile-desc { display: none; }
+
+    /* ── CORE VALUES ── */
+    .core-values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin-bottom: 56px;
+    }
+    .core-value-card {
+      padding: 32px 28px;
+      border: 1px solid rgba(182,195,213,0.3);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+      transition: background 0.2s;
+    }
+    .core-value-card:hover { background: rgba(255,255,255,0.07); }
+    .core-value-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .core-value-card p {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.7);
+    }
+    .who-sublabel {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--light-blue);
+      margin-bottom: 20px;
+      max-width: 1100px;
+    }
+    @media (max-width: 600px) {
+      .core-values-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .practice-grid { grid-template-columns: 1fr !important; }
+    }
+
+    /* ── BLOG BACKGROUND: ORBIT + DEPTH + MICRO-SKIMMER ── */
+    #blog {
+      position: relative;
+      background: #050510;
+      color: #fff;
+      overflow: hidden;
+    }
+    #blog::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0) 40%),
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.03) 0%, transparent 60%),
+        radial-gradient(circle at 80% 60%, rgba(255,255,255,0.02) 0%, transparent 70%),
+        radial-gradient(circle at 60% 80%, rgba(255,255,255,0.025) 0%, transparent 75%);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.9;
+    }
+    #blog::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 40%,
+          rgba(255,255,255,0.14) 0%,
+          rgba(255,255,255,0.02) 55%,
+          transparent 70%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.8;
+    }
+  </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVQH8B9J" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVQH8B9J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<style>
-nav{max-width:1000px;margin:0 auto;padding:18px 20px}
-nav a{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px}
-nav a:hover{color:var(--ink)}
-header{max-width:720px;margin:0 auto;padding:28px 20px 10px;text-align:center}
-header h1{font-size:clamp(36px,8vw,56px)}
-.gold{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--gold);font-size:clamp(19px,4vw,23px);margin:10px 0 0}
-header p.intro{color:var(--soft);margin:14px auto 0;max-width:52ch}
-</style>
-<nav><a href="/">← Back to the main site</a></nav>
-<header>
-  <h1>Anna's Lab</h1>
-  <p class="gold">Lead by curiosity, in practice.</p>
-  <p class="intro">Small things I build to explore ideas. Some are playful, some are useful, and each one shows a little of how I think: start with a question, then iterate until it feels right.</p>
-</header>
 
-<style>
-main{max-width:1000px;margin:0 auto;padding:30px 20px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),340px));justify-content:center;gap:24px}
-.card{background:var(--card);color:var(--cardink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 30px rgba(0,0,0,.3);text-decoration:none;transition:transform .2s}
-.card:hover{transform:translateY(-4px)}
-.pic{background:#163a63;aspect-ratio:16/10;display:block}
-.pic svg{width:100%;height:100%;display:block}
-.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h2{font-size:23px}
-.card p{margin:0;font-size:16px}
-.idea{font-style:italic;color:#5a6577}
-.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
-.meta span{font-size:13px;font-weight:700;background:#eef2f8;color:#2f4f86;border-radius:99px;padding:3px 10px}
-.go{font-weight:700;color:#b3322c;margin-top:4px}
-</style>
-<main>
-  <a class="card" href="fortune/">
-    <span class="pic"><svg viewBox="0 0 320 200" aria-hidden="true">
-      <rect width="320" height="200" fill="#163a63"/>
-      <g fill="#f7b9cb"><circle cx="34" cy="26" r="5"/><circle cx="48" cy="34" r="4"/><circle cx="286" cy="26" r="5"/><circle cx="272" cy="34" r="4"/></g>
-      <ellipse cx="150" cy="150" rx="92" ry="26" fill="#ece5d6" stroke="#6b4a30" stroke-width="1.5"/>
-      <path d="M150 88 C120 84 96 100 90 132 C108 124 128 124 142 132 L150 140 Z" fill="#e7ad4f"/>
-      <path d="M150 88 C180 84 204 100 210 132 C192 124 172 124 158 132 L150 140 Z" fill="#d99a40"/>
-      <path d="M150 92 C142 104 140 122 144 132 L150 140" fill="none" stroke="#a8691e" stroke-width="2"/>
-      <rect x="70" y="126" width="30" height="7" fill="#fffdf7" transform="rotate(-10 85 130)"/>
-      <path d="M252 100 C253 122 255 136 257 144 Q270 149 283 144 C285 136 287 122 288 100 Z" fill="#ece5d6"/>
-      <ellipse cx="270" cy="100" rx="18" ry="4" fill="#d4c487" stroke="#6b4a30" stroke-width="1.2"/>
-      <circle cx="263" cy="118" r="4" fill="#7f9bd0"/><circle cx="277" cy="130" r="4" fill="#7f9bd0"/>
-    </svg></span>
-    <span class="body">
-      <h2>Fortune Cookie Calendar</h2>
-      <p>An advent calendar for January. Crack open one fortune cookie a day for a small boost.</p>
-      <p class="idea">The question: why should the surprises stop on 24 December?</p>
-      <span class="meta"><span>December 2026</span><span>English</span><span>Interactive</span></span>
-      <span class="go">Open the calendar →</span>
-    </span>
-  </a>
-</main>
 
-<style>
-footer{text-align:center;padding:30px 20px 50px;color:var(--soft);font-size:15px}
-</style>
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="logo"><span translate="no">Anna Farman Berg</span></a>
+  <button class="hamburger" onclick="this.parentElement.querySelector('ul').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#bring">What I bring</a></li>
+    <li><a href="#who">Who I am</a></li>
+    <li><a href="#beyond">Beyond the resume</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <!-- <li><a href="#advisory">Advisory</a></li> -->
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="lang-switcher">
+    <button class="lang-btn active" id="btn-en" onclick="switchLang('en')" translate="no">EN</button>
+    <span style="color:rgba(255,255,255,0.3);">|</span>
+    <button class="lang-btn" id="btn-se" onclick="switchLang('se')" translate="no">SV</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow"><span translate="no">Anna Farman Berg</span></p>
+  <h1 class="hero-name">Lead with curiosity.</h1>
+  <p class="hero-tagline">Curious by nature. Relationship-driven. Focused on value realization.</p>
+  <p class="hero-sub"><span translate="no">Senior Commercial &amp; Customer Success</span> professional with a passion for people, technology and meaningful change. I help organisations turn complexity into momentum — and adoption into lasting impact.</p>
+  <a href="#about" class="hero-cta">Get to know me</a>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About</p>
+  <h2 class="section-title">Who I am</h2>
+  <div class="about-grid">
+                                        <div class="about-text">
+        <p>I'm a <span translate="no">Senior Commercial &amp; Customer Success</span> professional shaped by years in the travel industry and by a deep curiosity for people, technology, and the way organizations move, adapt and grow.</p>
+        <p>I believe the most meaningful work happens when strategy, people and data work together — making sense of information and turning insights into action.</p>
+        <p>I'm a lifelong learner. Self&#8209;leadership, curiosity and micro&#8209;learning shape how I grow and how I work.</p>
+      </div>
+    
+    <div>
+      <p class="about-quote">"You already have a personal brand. Everyone does. The question is — are you building it intentionally?"</p>
+    </div>
+  </div>
+</section>
+
+<!-- ANNIKA QUOTE -->
+<section style="background: var(--deep-navy); padding: 56px 60px;">
+  <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+    <p style="font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.05rem, 2vw, 1.3rem); color: rgba(255,255,255,0.9); line-height: 1.75; margin-bottom: 20px;">"Anna builds genuine, trust-based relationships with both clients and colleagues, and she is consistently recognized for being competent, kind, helpful, and thoroughly professional."</p>
+    <a href="https://www.linkedin.com/in/anna-farman-berg/" target="_blank" style="font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; color: var(--light-blue); text-decoration: none; border-bottom: 1px solid rgba(182,195,213,0.4); padding-bottom: 2px;">Annika Brune - LinkedIn recommendation</a>
+  </div>
+</section>
+
+<!-- WHAT I BRING -->
+<section id="bring">
+  <p class="section-label">What I bring</p>
+  <h2 class="section-title">Professional strengths</h2>
+  <p class="bring-intro" style="font-style:italic; color:var(--deep-navy); font-size:1.1rem; margin-bottom:16px;">Customers stay. Teams move forward. That's what I'm here for.</p>
+  <p class="bring-intro">A grounded blend of behavioral insight, commercial thinking and strategic relationship management. Built over 20+ years in complex and global environments.</p>
+  <div class="bring-grid">
+
+    <div class="bring-card">
+      <div class="card-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="12" r="6" stroke="#2E63B6" stroke-width="1.8"/>
+          <path d="M4 36c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="#2E63B6" stroke-width="1.8" stroke-linecap="round"/>
+          <polygon points="32,6 33.5,10.5 38,10.5 34.5,13.5 36,18 32,15 28,18 29.5,13.5 26,10.5 30.5,10.5" stroke="#2E63B6" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3><span translate="no">Customer Success</span> &amp; Impact</h3>
+      <p>Turning adoption into lasting value. I work closely with customers to ensure they get real results — building the trust and momentum that makes relationships last.</p>
+    </div>
+
+    <div class="bring-card">
+      <div class="card-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="10" r="5" stroke="#2E63B6" stroke-width="1.8"/>
+          <path d="M6 34c0-5.523 4.477-10 10-10" stroke="#2E63B6" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="30" cy="20" r="3" stroke="#2E63B6" stroke-width="1.5"/>
+          <circle cx="30" cy="30" r="3" stroke="#2E63B6" stroke-width="1.5"/>
+          <line x1="26" y1="24" x2="26" y2="27" stroke="#2E63B6" stroke-width="1.5"/>
+          <line x1="26" y1="20" x2="22" y2="20" stroke="#2E63B6" stroke-width="1.5"/>
+          <line x1="26" y1="30" x2="22" y2="30" stroke="#2E63B6" stroke-width="1.5"/>
+          <line x1="22" y1="20" x2="22" y2="30" stroke="#2E63B6" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>AI &amp; Adoption</h3>
+      <p>Human and AI working together is where real value emerges. I use AI as an amplifier and thinking partner, combined with the behavioral insights that make new technology stick.</p>
+    </div>
+
+    <div class="bring-card">
+      <div class="card-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="8" r="4" stroke="#2E63B6" stroke-width="1.8"/>
+          <circle cx="8" cy="30" r="4" stroke="#2E63B6" stroke-width="1.8"/>
+          <circle cx="32" cy="30" r="4" stroke="#2E63B6" stroke-width="1.8"/>
+          <line x1="20" y1="12" x2="8" y2="26" stroke="#2E63B6" stroke-width="1.5"/>
+          <line x1="20" y1="12" x2="32" y2="26" stroke="#2E63B6" stroke-width="1.5"/>
+          <line x1="12" y1="30" x2="28" y2="30" stroke="#2E63B6" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Strategic Relationships</h3>
+      <p>Building and maintaining relationships across levels and functions — from C-suite to operational teams — with a consistent focus on shared goals and mutual value.</p>
+    </div>
+
+    <div class="bring-card">
+      <div class="card-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="6,30 14,20 22,24 34,10" stroke="#2E63B6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="28,10 34,10 34,16" stroke="#2E63B6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>Commercial Growth</h3>
+      <p>Identifying and developing commercial opportunities within existing accounts and new markets — with a clear view on value, timing and the right entry points.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHO I AM -->
+<section id="who">
+  <p class="section-label">Who I am</p>
+  <h2 class="section-title">Values &amp; ways of working</h2>
+
+  <!-- CORE VALUES -->
+  <p class="who-sublabel">Core Values</p>
+  <div class="core-values-grid">
+    <div class="core-value-card">
+      <div class="core-value-title">Curiosity</div>
+      <p>Curiosity is my inner drive. I explore how ideas, behaviours and systems connect, and turn that insight into real impact for customers, teams and organisations.</p>
+    </div>
+    <div class="core-value-card">
+      <div class="core-value-title">Accountability</div>
+      <p>I own my results, the good and the challenging. I take responsibility, stay committed and follow through. People know they can rely on me.</p>
+    </div>
+    <div class="core-value-card">
+      <div class="core-value-title">Honesty &amp; Integrity</div>
+      <p>I stick to the truth and act with transparency. I set realistic expectations — and keep them. What you see is what you get — that is the foundation of every relationship I build.</p>
+    </div>
+  </div>
+
+  <!-- WAYS OF WORKING -->
+  <p class="who-sublabel">Ways of working</p>
+  <div class="who-grid">
+    <div class="who-card">
+      <div class="card-icon">
+        <svg width="40" height="36" viewBox="0 0 40 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="22" height="16" rx="4" stroke="#B6C3D5" stroke-width="1.8"/>
+          <polygon points="5,17 5,22 11,17" fill="#B6C3D5"/>
+          <text x="12" y="13" font-family="Montserrat,sans-serif" font-size="10" font-weight="700" fill="#B6C3D5">?</text>
+          <rect x="16" y="13" width="22" height="16" rx="4" stroke="#B6C3D5" stroke-width="1.8"/>
+          <polygon points="34,29 34,34 28,29" fill="#B6C3D5"/>
+          <text x="25" y="25" font-family="Montserrat,sans-serif" font-size="10" font-weight="700" fill="#B6C3D5">!</text>
+        </svg>
+      </div>
+      <h3>Communication</h3>
+      <p>Open, warm and intentional verbally and in writing. Always professional, respectful and transparent.</p>
+    </div>
+    <div class="who-card">
+      <div class="card-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="12" r="5" stroke="#B6C3D5" stroke-width="1.8"/>
+          <circle cx="8" cy="16" r="4" stroke="#B6C3D5" stroke-width="1.6"/>
+          <circle cx="32" cy="16" r="4" stroke="#B6C3D5" stroke-width="1.6"/>
+          <path d="M12 34c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#B6C3D5" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M2 34c0-3.314 2.686-6 6-6" stroke="#B6C3D5" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M38 34c0-3.314-2.686-6-6-6" stroke="#B6C3D5" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Collaboration &amp; teamwork</h3>
+      <p>Bringing people and dots together. Keeping goals in mind while fostering collaboration across teams and markets.</p>
+    </div>
+    <div class="who-card">
+      <div class="card-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 34L8 22c-3-3-3-8 0-11a7.778 7.778 0 0111 0l1 1 1-1a7.778 7.778 0 0111 0c3 3 3 8 0 11L20 34z" stroke="#B6C3D5" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>Relationship building</h3>
+      <p>Accountability, commitment and active listening. Trust is the foundation for everything.</p>
+    </div>
+    <div class="who-card">
+      <div class="card-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 20 C8 13 13 8 20 8" stroke="#B6C3D5" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M20 8 C27 8 32 13 32 20" stroke="#B6C3D5" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M32 20 C32 27 27 32 20 32" stroke="#B6C3D5" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M20 32 C13 32 8 27 8 20" stroke="#B6C3D5" stroke-width="1.8" stroke-linecap="round"/>
+          <polyline points="16,6 20,8 18,12" stroke="#B6C3D5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="20" r="3" fill="#B6C3D5"/>
+        </svg>
+      </div>
+      <h3>Design Thinking</h3>
+      <p>Working iteratively to turn ideas into prototypes and practical solutions — simplifying complexity with a user&#8209;first mindset.</p>
+    </div>
+    <div class="who-card">
+      <div class="card-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 8C13.373 8 8 13.373 8 20s5.373 12 12 12 12-5.373 12-12" stroke="#B6C3D5" stroke-width="1.8" stroke-linecap="round"/>
+          <polyline points="26,6 32,8 30,14" stroke="#B6C3D5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3>Embrace change</h3>
+      <p>An exploring mindset and adaptability keep me on course. A change mindset makes the complex manageable.</p>
+    </div>
+    <div class="who-card">
+      <div class="card-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 32l6-8 6 4 8-14" stroke="#B6C3D5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="12" r="4" stroke="#B6C3D5" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Growth mindset</h3>
+      <p>Learning agility, resilience and openness to constructive feedback. I believe effort and grit take you further than talent alone.</p>
+    </div>
+    <div class="who-card">
+      <div class="card-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="14" width="24" height="16" rx="3" stroke="#B6C3D5" stroke-width="1.8"/>
+          <path d="M14 14v-3a6 6 0 0112 0v3" stroke="#B6C3D5" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="20" cy="22" r="2.5" fill="#B6C3D5"/>
+          <line x1="20" y1="24.5" x2="20" y2="27" stroke="#B6C3D5" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Technology</h3>
+      <p>A genuine passion for tech and AI. I learn by doing - early adopter and constantly exploring what's next.</p>
+    </div>
+    <div class="who-card">
+      <div class="card-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="10" width="18" height="22" rx="3" stroke="#B6C3D5" stroke-width="1.8"/>
+          <path d="M24 14h4a4 4 0 010 8h-4" stroke="#B6C3D5" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="10" y1="17" x2="20" y2="17" stroke="#B6C3D5" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="10" y1="22" x2="20" y2="22" stroke="#B6C3D5" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="10" y1="27" x2="16" y2="27" stroke="#B6C3D5" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>AI &amp; Tools</h3>
+      <p>I explore by building small AI&#8209;powered tools. These experiments sharpen my understanding of workflows, user needs and practical problem&#8209;solving — insights I bring into real&#8209;world systems and processes.</p>
+    </div>
+  </div>
+
+  <!-- HOW I WORK IN PRACTICE -->
+  <p class="who-sublabel" style="margin-top: 72px; font-size: 0.62rem;">How I work in practice</p>
+  <div class="practice-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 1100px;">
+    <div style="padding: 32px 28px; border: 1px solid rgba(182,195,213,0.18); border-radius: 10px; background: rgba(255,255,255,0.04); box-shadow: 0 2px 16px rgba(0,0,0,0.18);">
+      <div style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; color: #fff; margin-bottom: 16px;">Website Design Project</div>
+      <p style="font-size: 0.88rem; line-height: 1.8; color: rgba(255,255,255,0.72);">I approached my personal website as a design challenge. I wanted to understand the fundamentals, so I built it from scratch together with Claude and Copilot instead of relying on templates. I started with a simple MVP, tested layouts and iterated until the structure felt clean and purposeful. I focused on usability, personal brand and a professional tone — and removed anything that didn't add value.</p>
+      <p style="font-size: 0.88rem; line-height: 1.8; color: rgba(255,255,255,0.72); margin-top: 12px;">I also asked a few people for constructive feedback and used it to refine the site further. The result is a functional, minimal site that reflects how I think and work.</p>
+    </div>
+    <div style="padding: 32px 28px; border: 1px solid rgba(182,195,213,0.18); border-radius: 10px; background: rgba(255,255,255,0.04); box-shadow: 0 2px 16px rgba(0,0,0,0.18);">
+      <div style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; color: #fff; margin-bottom: 16px;">Startup Experience — Working in Sync to Move Forward</div>
+      <p style="font-size: 0.88rem; line-height: 1.8; color: rgba(255,255,255,0.72);">At an early&#8209;stage startup, I worked with founders who wanted to enter the corporate travel space — a far more complex industry than they expected. I started with a structured assessment, looking at their potential, risks and readiness with an investor&#8209;like lens. From there, I brought in the right teams, created alignment and supported them through the steep learning curve.</p>
+      <p style="font-size: 0.88rem; line-height: 1.8; color: rgba(255,255,255,0.72); margin-top: 12px;">We moved forward together, step by step, and they eventually grew into a well&#8209;known agency. The experience reinforced how I work: understand the reality, meet people where they are, and help new players succeed in demanding environments.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- BEYOND THE RESUME -->
+<section id="beyond">
+  <p class="section-label">Beyond the resume</p>
+  <h2 class="section-title">This is me</h2>
+  <div style="display:grid; grid-template-columns: 1fr 260px; gap:48px; align-items:start; max-width:1100px;">
+    <div class="about-text">
+      <p>There's always more to a person than what fits into a CV. This page offers a more personal view of who I am and how I work.</p>
+      <p>I'm at my best in environments where relationships, collaboration and movement matter. I read situations quickly, stay calm when things shift and bring direction when others need it.</p>
+      <p>I recharge through movement and presence — on a motorcycle, on skis or on the golf course. These moments require focus, awareness and reading the situation as it unfolds, and that mindset follows me into my work.</p>
+      <p>Across all my roles, I've learned that progress comes from understanding people, creating shared direction and building trust. That's the space where I naturally operate.</p>
+      <p style="font-family:'Playfair Display',serif; font-style:italic; color:#777; font-size:0.9rem; margin-top:1.5rem; letter-spacing:0.04em;">Crea Diem &middot; Acta Non Verba</p>
+    </div>
+    <div>
+      <img src="anna-farman-berg.JPG" alt="Anna Farman Berg" style="width:100%; border-radius:12px; box-shadow:0 8px 32px rgba(11,42,91,0.15);"/>
+    </div>
+  </div>
+</section>
+
+<!-- RESONATE CTA -->
+<section id="resonate-cta" style="background: var(--soft-white); text-align: center; padding: 64px 60px;">
+  <p style="font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.3rem, 2.5vw, 1.8rem); color: var(--deep-navy); margin-bottom: 32px;">If this resonates — let's connect.</p>
+  <a href="https://www.linkedin.com/in/anna-farman-berg/" target="_blank" class="btn-primary" style="display:inline-flex; align-items:center; gap:8px; padding:14px 28px; border-radius:6px; font-family:'Montserrat',sans-serif; font-size:0.85rem; font-weight:600; letter-spacing:0.05em; text-decoration:none; background:var(--signature); color:#fff; transition:background 0.25s;">LinkedIn</a>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Experience</p>
+  <h2 class="section-title">Where I've worked</h2>
+  <p class="exp-company"><span translate="no">Amadeus</span> — Global Tech & SaaS</p>
+  <p class="exp-period">2003 – 2026</p>
+  <div class="exp-roles">
+    <div class="exp-role">
+      <h3><span translate="no">Customer Success Manager</span></h3>
+      <p class="role-sub">Building long-term customer value across EMEA</p>
+      <p>Translating complex capabilities into clear value and actionable guidance — through strategic dialogue and exploration. That's where I feel most at home.</p>
+    </div>
+    <div class="exp-role">
+      <h3><span translate="no">Account Manager</span></h3>
+      <p class="role-sub">Strengthening customer relationships and driving growth</p>
+      <p>Managed a broad customer portfolio across Scandinavia — from acquisition and negotiation to retention and long-term growth.</p>
+    </div>
+    <div class="exp-role">
+      <h3><span translate="no">IT Account Manager</span></h3>
+      <p class="role-sub">Ensuring stability and building trust across a major partner network</p>
+      <p>Acted as a bridge between partners and internal teams - ensuring stability, continuity and growth across the partner agencies.</p>
+    </div>
+  </div>
+
+  <p class="exp-company" style="margin-top:48px;">Various Travel Agencies</p>
+  <p class="exp-period">1994 – 2003</p>
+  <div class="exp-roles">
+    <div class="exp-role">
+      <h3><span translate="no">Travel Consultant</span></h3>
+      <p class="role-sub">Where it all started.</p>
+      <p>My roots in the travel industry. Customer service, sales, advisory work and problem-solving in fast-paced environments - and the foundation for the relationships, industry insight and resilience that have shaped my entire career.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ADVISORY — hidden, activate when ready -->
+<section id="advisory" style="display:none;">
+  <p class="section-label">Advisory</p>
+  <h2 class="section-title">Working together</h2>
+  <p class="advisory-text">Open to conversations about strategy, sales, customer success and AI adoption. Let's talk.</p>
+</section>
+
+<!-- BLOG / ORBIT -->
+<span id="thoughts"></span>
+<section id="blog" style="padding:0;">
+<!-- ══════════════════════════════════════════════════════
+     ORBIT SECTION — Thoughts & Reflections
+     Five thematic satellites around a central hub.
+     Desktop: interactive orbit layout with hover states.
+     Mobile: 2-column card grid with visible descriptions.
+     ══════════════════════════════════════════════════════ -->
+
+<section id="thoughts" class="orbit-section" aria-label="Thoughts and Reflections blog categories">
+  <div class="orbit-stars" id="orbitStars" aria-hidden="true"></div>
+
+  <!-- Section header -->
+  <span class="orbit-label">Thoughts &amp; Reflections</span>
+  <p class="orbit-subtitle">Five worlds. One orbit.</p>
+
+  <!-- ── ORBIT VIEWPORT ──────────────────────────────────
+       Desktop: position:relative, fixed height, absolute children
+       Mobile: CSS grid of cards (see media query above)
+       ────────────────────────────────────────────────── -->
+  <div class="orbit-viewport" id="orbitViewport">
+
+    <!-- SVG: rings and dashed connector lines (desktop only) -->
+    <svg class="orbit-svg" viewBox="0 0 816 600" aria-hidden="true">
+
+      <!-- Outer decorative ring — slow clockwise rotation -->
+      <circle cx="408" cy="300" r="240"
+        fill="none"
+        stroke="rgba(255,255,255,0.06)"
+        stroke-width="0.5"
+        stroke-dasharray="2 9">
+        <animateTransform attributeName="transform" type="rotate"
+          from="0 408 300" to="360 408 300"
+          dur="90s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Main orbit ring -->
+      <circle cx="408" cy="300" r="181"
+        fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.6"/>
+
+      <!-- Inner ring around center hub -->
+      <circle cx="408" cy="300" r="62"
+        fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"/>
+
+      <!-- Dashed connector lines: center → each satellite -->
+      <!-- Practice Range (Ice Silver) -->
+      <line x1="408" y1="300" x2="408" y2="119"
+        stroke="#B8C4CC" stroke-width="0.5" stroke-opacity="0.2" stroke-dasharray="3 6"/>
+      <!-- Mountain View (Dark Amethyst) -->
+      <line x1="408" y1="300" x2="580" y2="244"
+        stroke="#9B6ED8" stroke-width="0.5" stroke-opacity="0.2" stroke-dasharray="3 6"/>
+      <!-- The Road (Electric Blue) -->
+      <line x1="408" y1="300" x2="514" y2="446"
+        stroke="#3888F0" stroke-width="0.5" stroke-opacity="0.2" stroke-dasharray="3 6"/>
+      <!-- Creative Lab (True Winter Pink) -->
+      <line x1="408" y1="300" x2="302" y2="446"
+        stroke="#D8307A" stroke-width="0.5" stroke-opacity="0.2" stroke-dasharray="3 6"/>
+      <!-- Growth House (Sapphire) -->
+      <line x1="408" y1="300" x2="236" y2="244"
+        stroke="#2C62D0" stroke-width="0.5" stroke-opacity="0.2" stroke-dasharray="3 6"/>
+
+    </svg>
+
+    <!-- Center hub (desktop only) -->
+    <a class="orbit-hub" href="thoughts-reflections/" aria-label="Thoughts and Reflections">
+      <div class="orbit-hub-dot"></div>
+      <span class="orbit-hub-text">Thoughts<br>&amp; Reflections</span>
+    </a>
+
+    <!-- ── SATELLITE 1: Practice Range ──────────────────
+         Color: Ice Silver (#B8C4CC)
+         Icon: Precision Circle — thin circle + centered dot
+         Position: top center (0° / 12 o'clock)
+         ────────────────────────────────────────────── -->
+    <a class="satellite" href="practice-range.html"
+         style="left:408px; top:119px;
+                background:rgba(184,196,204,0.08);
+                border:1.5px solid rgba(184,196,204,0.55);"
+         data-color="#B8C4CC" data-r="184" data-g="196" data-b="204"
+         data-hover="Reflections on learning, repetition, and mastery."
+         tabindex="0"
+         aria-label="Practice Range — Reflections on learning, repetition, and mastery.">
+      <div class="satellite-icon">
+        <svg width="27" height="27" viewBox="0 0 22 22" fill="none"
+             stroke="#B8C4CC" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8.5"/>
+          <circle cx="11" cy="11" r="2" fill="#B8C4CC" stroke="none"/>
+        </svg>
+      </div>
+      <span class="satellite-name" style="color:#E8EBFF;">Practice<br>Range</span>
+      <span class="satellite-mobile-desc">Reflections on learning, repetition, and mastery.</span>
+    </a>
+
+    <!-- ── SATELLITE 2: Mountain View ───────────────────
+         Color: Dark Amethyst (#9B6ED8)
+         Icon: Strategic Peak — stylized triangle
+         Position: top right (72°)
+         ────────────────────────────────────────────── -->
+    <a class="satellite" href="mountain-view.html"
+         style="left:580px; top:244px;
+                background:rgba(155,110,216,0.08);
+                border:1.5px solid rgba(155,110,216,0.55);"
+         data-color="#9B6ED8" data-r="155" data-g="110" data-b="216"
+         data-hover="Reflections on perspective, strategy and the vantage point."
+         tabindex="0"
+         aria-label="Mountain View — Thoughts on perspective, strategy, and vantage point.">
+      <div class="satellite-icon">
+        <svg width="27" height="27" viewBox="0 0 22 22" fill="none"
+             stroke="#9B6ED8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="3,18.5 11,5 19,18.5"/>
+          <line x1="6.5" y1="14" x2="15.5" y2="14" stroke-opacity="0.45" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <span class="satellite-name" style="color:#E8EBFF;">Mountain<br>View</span>
+      <span class="satellite-mobile-desc">Thoughts on perspective, strategy, and vantage point.</span>
+    </a>
+
+    <!-- ── SATELLITE 3: The Road ─────────────────────────
+         Color: Electric Blue (#3888F0)
+         Icon: Flow Line — thin curved forward line + arrow
+         Position: bottom right (144°)
+         ────────────────────────────────────────────── -->
+    <a class="satellite" href="the-road.html"
+         style="left:514px; top:446px;
+                background:rgba(56,136,240,0.08);
+                border:1.5px solid rgba(56,136,240,0.55);"
+         data-color="#3888F0" data-r="56" data-g="136" data-b="240"
+         data-hover="Insights on direction, momentum, and courage."
+         tabindex="0"
+         aria-label="The Road — Insights on direction, momentum, and courage.">
+      <div class="satellite-icon">
+        <svg width="27" height="27" viewBox="0 0 22 22" fill="none"
+             stroke="#3888F0" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 15 Q10 6 19 12"/>
+          <polyline points="16.5,9.5 19,12 16.5,14.5"/>
+        </svg>
+      </div>
+      <span class="satellite-name" style="color:#E8EBFF;">The<br>Road</span>
+      <span class="satellite-mobile-desc">Insights on direction, momentum, and courage.</span>
+    </a>
+
+    <!-- ── SATELLITE 4: Creative Lab ─────────────────────
+         Color: True Winter Pink (#D8307A)
+         Icon: Spark — 8-ray star flare + center circle
+         Position: bottom left (216°)
+         ────────────────────────────────────────────── -->
+    <a class="satellite" href="creative-lab.html"
+         style="left:302px; top:446px;
+                background:rgba(216,48,122,0.08);
+                border:1.5px solid rgba(216,48,122,0.55);"
+         data-color="#D8307A" data-r="216" data-g="48" data-b="122"
+         data-hover="Ideas, concepts, and creative thinking."
+         tabindex="0"
+         aria-label="Creative Lab — Ideas, concepts, and creative thinking.">
+      <div class="satellite-icon">
+        <svg width="27" height="27" viewBox="0 0 22 22" fill="none"
+             stroke="#D8307A" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="11" y1="2.5" x2="11" y2="5.5"/>
+          <line x1="11" y1="16.5" x2="11" y2="19.5"/>
+          <line x1="2.5" y1="11" x2="5.5" y2="11"/>
+          <line x1="16.5" y1="11" x2="19.5" y2="11"/>
+          <line x1="5.2" y1="5.2" x2="7.1" y2="7.1"/>
+          <line x1="14.9" y1="14.9" x2="16.8" y2="16.8"/>
+          <line x1="16.8" y1="5.2" x2="14.9" y2="7.1"/>
+          <line x1="7.1" y1="14.9" x2="5.2" y2="16.8"/>
+          <circle cx="11" cy="11" r="2.8"/>
+        </svg>
+      </div>
+      <span class="satellite-name" style="color:#E8EBFF;">Creative<br>Lab</span>
+      <span class="satellite-mobile-desc">Ideas, concepts, and creative thinking.</span>
+    </a>
+
+    <!-- ── SATELLITE 5: Growth House ─────────────────────
+         Color: Sapphire (#2C62D0)
+         Icon: Structure Home — square body + triangular roof
+         Position: top left (288°)
+         ────────────────────────────────────────────── -->
+    <a class="satellite" href="growth-house.html"
+         style="left:236px; top:244px;
+                background:rgba(44,98,208,0.08);
+                border:1.5px solid rgba(44,98,208,0.55);"
+         data-color="#2C62D0" data-r="44" data-g="98" data-b="208"
+         data-hover="Perspectives on structure, systems, and sustainable development."
+         tabindex="0"
+         aria-label="Growth House — Perspectives on structure, systems, and sustainable development.">
+      <div class="satellite-icon">
+        <svg width="27" height="27" viewBox="0 0 22 22" fill="none"
+             stroke="#2C62D0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="11" width="12" height="9"/>
+          <polyline points="2,12 11,3.5 20,12"/>
+        </svg>
+      </div>
+      <span class="satellite-name" style="color:#E8EBFF;">Growth<br>House</span>
+      <span class="satellite-mobile-desc">Perspectives on structure, systems, and sustainable development.</span>
+    </a>
+
+  </div><!-- /orbit-viewport -->
+
+  <!-- Hover description (desktop only — updated by JS) -->
+  <div class="orbit-desc" aria-live="polite">
+    <p id="orbitDescText">Hover over a satellite to explore.</p>
+  </div>
+
+  <!-- Pillar tags -->
+  <div class="orbit-tags">
+    <span class="orbit-tag pillar-leadership">Leadership &amp; Transformation</span>
+    <span class="orbit-tag pillar-career">Career &amp; Learning</span>
+    <span class="orbit-tag pillar-ai">AI &amp; Tech</span>
+  </div>
+
+  <!-- Mobile: Thoughts & Reflections link -->
+  <div class="orbit-thoughts-mobile">
+    <a href="thoughts-reflections/" class="orbit-thoughts-link">Thoughts &amp; Reflections &rarr;</a>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     JAVASCRIPT — Satellite hover + keyboard interaction
+     ══════════════════════════════════════════════════════ -->
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">Curious to explore further? Let's talk.</h2>
+  <p class="contact-sub" style="margin-top:0.4rem;">Business works best when you understand people — colleagues, customers, partners, anyone you build something with. The only real way to do that is to walk in their shoes.<br>Let's walk together, shall we?</p>
+  <div class="contact-links">
+    <a href="https://www.linkedin.com/in/anna-farman-berg/" target="_blank" class="btn-primary">LinkedIn</a>
+    <a href="mailto:afb@annafarmanberg.com?subject=Reaching%20out%20via%20annafarmanberg.com" class="btn-secondary">Send an email</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-  <p>Anna Farman Berg · Made by Anna &amp; Claude</p>
+  © 2026 <span translate="no">Anna Farman Berg</span> · Lead with curiosity.
 </footer>
+
+
+<div id="google_translate_element" style="display:none;"></div>
+<script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'en',
+    includedLanguages: 'sv',
+    autoDisplay: false,
+    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+  }, 'google_translate_element');
+}
+
+function switchLang(lang) {
+  if (lang === 'se') {
+    document.getElementById('btn-en').classList.remove('active');
+    document.getElementById('btn-se').classList.add('active');
+    // Wait for widget to be ready then trigger translation
+    var attempts = 0;
+    var interval = setInterval(function() {
+      var select = document.querySelector('.goog-te-combo');
+      if (select) {
+        clearInterval(interval);
+        select.value = 'sv';
+        select.dispatchEvent(new Event('change'));
+      } else if (++attempts > 20) {
+        clearInterval(interval);
+        // Fallback: cookie method
+        document.cookie = "googtrans=/en/sv; path=/";
+        document.cookie = "googtrans=/en/sv; path=/; domain=." + location.hostname;
+        location.reload();
+      }
+    }, 200);
+  } else {
+    document.getElementById('btn-en').classList.add('active');
+    document.getElementById('btn-se').classList.remove('active');
+    var select = document.querySelector('.goog-te-combo');
+    if (select) {
+      select.value = '';
+      select.dispatchEvent(new Event('change'));
+    }
+    // Clear cookies and reload to fully restore
+    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+    document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=." + location.hostname;
+    location.reload();
+  }
+}
+
+// Set active state on load based on cookie
+window.addEventListener('load', function() {
+  if (document.cookie.indexOf('googtrans=/en/sv') !== -1) {
+    document.getElementById('btn-en').classList.remove('active');
+    document.getElementById('btn-se').classList.add('active');
+  }
+});
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>
+(function () {
+
+  var satellites = document.querySelectorAll('.satellite');
+  var descEl = document.getElementById('orbitDescText');
+  var defaultDesc = 'Hover over a satellite to explore.';
+  var defaultColor = 'rgba(255,255,255,0.38)';
+
+  satellites.forEach(function (sat) {
+    var r = sat.dataset.r;
+    var g = sat.dataset.g;
+    var b = sat.dataset.b;
+    var color = sat.dataset.color;
+    var hoverText = sat.dataset.hover;
+
+    function activate() {
+      sat.style.borderColor = color;
+      sat.style.background = 'rgba(' + r + ',' + g + ',' + b + ',0.22)';
+      if (descEl) {
+        descEl.textContent = hoverText;
+        descEl.style.color = color;
+      }
+    }
+
+    function deactivate() {
+      sat.style.borderColor = 'rgba(' + r + ',' + g + ',' + b + ',0.55)';
+      sat.style.background = 'rgba(' + r + ',' + g + ',' + b + ',0.08)';
+      if (descEl) {
+        descEl.textContent = defaultDesc;
+        descEl.style.color = defaultColor;
+      }
+    }
+
+    /* Mouse events */
+    sat.addEventListener('mouseenter', activate);
+    sat.addEventListener('mouseleave', deactivate);
+
+    /* Keyboard accessibility */
+    sat.addEventListener('focus', activate);
+    sat.addEventListener('blur', deactivate);
+    sat.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate();
+      }
+    });
+
+  });
+
+}());
+</script>
+
+<script>
+/* ── SMOOTH SCROLL — Get to know me ─────────────────────── */
+(function () {
+  var btn = document.querySelector('a.hero-cta[href="#about"]');
+  if (!btn) return;
+
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    var target = document.getElementById('about');
+    if (!target) return;
+
+    var startY   = window.scrollY;
+    var endY     = target.getBoundingClientRect().top + startY;
+    var duration = 260;
+    var startTime = null;
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      var elapsed  = timestamp - startTime;
+      var progress = Math.min(elapsed / duration, 1);
+      window.scrollTo(0, startY + (endY - startY) * easeInOutCubic(progress));
+      if (progress < 1) requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  });
+}());
+</script>
+<script>
+/* ── ORBIT: twinkling stars + slow rotation (desktop) ───────── */
+(function () {
+  var box = document.getElementById('orbitStars');
+  if (box) {
+    for (var i = 0; i < 90; i++) {
+      var st = document.createElement('span');
+      var size = Math.random() < 0.85 ? 1 : 2;
+      st.className = 'orbit-star';
+      st.style.width = st.style.height = size + 'px';
+      st.style.left = (Math.random() * 100) + '%';
+      st.style.top = (Math.random() * 100) + '%';
+      st.style.setProperty('--d', (3 + Math.random() * 4) + 's');
+      st.style.setProperty('--delay', (Math.random() * 5) + 's');
+      box.appendChild(st);
+    }
+  }
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var desktop = window.matchMedia('(min-width: 640px)');
+  var viewport = document.getElementById('orbitViewport');
+  if (reduce || !viewport) return;
+
+  var CX = 408, CY = 300, TURN = 140; /* seconds per full turn */
+  var lines = viewport.querySelectorAll('.orbit-svg line');
+  var sats = [];
+  viewport.querySelectorAll('.satellite').forEach(function (el) {
+    var x = parseFloat(el.style.left), y = parseFloat(el.style.top);
+    var line = null;
+    lines.forEach(function (l) {
+      if (Math.abs(parseFloat(l.getAttribute('x2')) - x) < 1 &&
+          Math.abs(parseFloat(l.getAttribute('y2')) - y) < 1) line = l;
+    });
+    sats.push({ el: el, line: line, r: Math.hypot(x - CX, y - CY), a: Math.atan2(y - CY, x - CX), x: x, y: y });
+  });
+
+  var paused = false, offset = 0, last = null;
+  viewport.addEventListener('mouseenter', function () { paused = true; });
+  viewport.addEventListener('mouseleave', function () { paused = false; });
+  viewport.addEventListener('focusin', function () { paused = true; });
+  viewport.addEventListener('focusout', function () { paused = false; });
+
+  function place(reset) {
+    sats.forEach(function (s) {
+      var x = reset ? s.x : CX + s.r * Math.cos(s.a + offset);
+      var y = reset ? s.y : CY + s.r * Math.sin(s.a + offset);
+      s.el.style.left = x.toFixed(1) + 'px';
+      s.el.style.top = y.toFixed(1) + 'px';
+      if (s.line) { s.line.setAttribute('x2', x.toFixed(1)); s.line.setAttribute('y2', y.toFixed(1)); }
+    });
+  }
+
+  function tick(t) {
+    if (last === null) last = t;
+    var dt = Math.min((t - last) / 1000, 0.1); last = t;
+    if (desktop.matches && !paused) { offset += dt * 2 * Math.PI / TURN; place(false); }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}());
+</script>
 </body>
 </html>
