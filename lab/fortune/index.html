@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NVQH8B9J');</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fortune Cookie Calendar – January 2027</title>
 <meta name="claude:search" content="A digital New Year greeting shaped as a January calendar of fortune cookies. Each day you tap the cookie on a plate to crack it, then tap the rolled paper to unroll a short, upbeat message about growth, curiosity, work and wellbeing. Clean dark blue design with a plate, a cookie and a cup of tea, a 31-day grid, and a did-you-know note on where fortune cookies come from.">
@@ -19,6 +26,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVQH8B9J" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <style>
 header{text-align:center;padding:28px 16px 0}
 header h1{font-size:clamp(32px,7vw,50px)}
@@ -308,6 +318,7 @@ const F=[
 "Write down three good things from this week. Read them twice.",
 "January: done. You showed up every day. Imagine February."
 ];
+function track(name,extra){try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:name,calendar_day:cur||'sneak_peek'},extra||{}))}catch(e){}}
 const SNEAK="Your first real cookie arrives on 1 January. Until then: rest, recharge and enjoy the holidays.";
 const $=id=>document.getElementById(id);
 const stage=$('stage'),cookie=$('cookie'),roll=$('roll'),hint=$('hint'),msg=$('msg'),num=$('num'),grid=$('grid'),dayEl=$('day');
@@ -326,8 +337,8 @@ function load(n){
   draw();
 }
 function crack(){
-  if(state===0){state=1;stage.classList.add('cracked');hint.textContent='Now tap the little paper roll to read your fortune';hint.classList.add('go');cookie.setAttribute('aria-label','Unroll the paper')}
-  else if(state===1){state=2;document.body.classList.add('unrolled');stage.classList.add('unrolled');hint.textContent='';hint.classList.remove('go');window.petalBurst&&window.petalBurst();$('next').textContent=!cur?'See you in the new year!':cur===31?'That was the last cookie. Have a wonderful 2027!':cur<today?'Revisit any day in the calendar below.':'Come back tomorrow for a new cookie.';if(cur){seen[cur]=1;save();draw()}}
+  if(state===0){state=1;track('cookie_crack');stage.classList.add('cracked');hint.textContent='Now tap the little paper roll to read your fortune';hint.classList.add('go');cookie.setAttribute('aria-label','Unroll the paper')}
+  else if(state===1){state=2;track('fortune_read');document.body.classList.add('unrolled');stage.classList.add('unrolled');hint.textContent='';hint.classList.remove('go');window.petalBurst&&window.petalBurst();$('next').textContent=!cur?'See you in the new year!':cur===31?'That was the last cookie. Have a wonderful 2027!':cur<today?'Revisit any day in the calendar below.':'Come back tomorrow for a new cookie.';if(cur){seen[cur]=1;save();draw()}}
 }
 cookie.addEventListener('click',crack);
 cookie.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();crack()}});
@@ -337,11 +348,11 @@ function draw(){
   grid.innerHTML=Array.from({length:31},(_,i)=>{const n=i+1,lock=n>today;
     return `<button data-n="${n}" class="${seen[n]?'seen ':''}${n===today?'today ':''}${n===cur?'on':''}" ${lock?'disabled aria-label="January '+n+', not yet"':'aria-label="January '+n+'"'}>${n}</button>`}).join('');
 }
-grid.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){load(+b.dataset.n);window.scrollTo({top:0,behavior:'smooth'})}});
+grid.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){load(+b.dataset.n);track('day_select');window.scrollTo({top:0,behavior:'smooth'})}});
 load(today);
 const pics=[...document.querySelectorAll('.pic')];
 function showStory(i){pics.forEach((b,j)=>{const on=j===i&&b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);document.getElementById('st'+j).hidden=!on})}
-pics.forEach((b,i)=>b.addEventListener('click',()=>showStory(i)));
+pics.forEach((b,i)=>b.addEventListener('click',()=>{if(b.getAttribute('aria-expanded')!=='true')track('story_open',{story:i===0?'advent_calendar':'fortune_cookie'});showStory(i)}));
 document.querySelectorAll('.story').forEach((st,i)=>st.addEventListener('click',()=>{pics[i].setAttribute('aria-expanded','false');st.hidden=true;pics[i].focus()}));
 }
 
